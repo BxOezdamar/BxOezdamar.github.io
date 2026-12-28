@@ -1506,3 +1506,7 @@ pre {
     page-break-after: always;
   }
 }
+
+.chat-input:focus-visible {
+    outline: none;
+}
