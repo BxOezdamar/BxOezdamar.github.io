@@ -1,0 +1,551 @@
+{
+  "meta": {
+    "owner": "Burak Özdamar",
+    "role": "Angehender Fachinformatiker für Anwendungsentwicklung",
+    "internship_period": "05.05.2027 – 31.10.2027",
+    "location": "Ennepetal / NRW",
+    "email": "Burak-Oezdamar@hotmail.com",
+    "github": "https://github.com/BxOezdamar",
+    "note": "Statische, faktengeprüfte Wissensbasis ohne externe API-Aufrufe."
+  },
+  "entries": [
+    {
+      "id": "ollama_rag",
+      "title": "Lokale KI & RAG (Ollama)",
+      "category": "Lokale KI",
+      "keywords": [
+        "ki",
+        "ai",
+        "llm",
+        "ollama",
+        "rag",
+        "sprachmodell",
+        "chatbot",
+        "lokal",
+        "bge",
+        "bge-m3",
+        "phi",
+        "phi4",
+        "embedding",
+        "embeddings",
+        "vektor",
+        "vektoren",
+        "chunk",
+        "chunking",
+        "dokument",
+        "dokumente",
+        "datenschutz",
+        "halluzination",
+        "on-premise",
+        "onpremise",
+        "souverän",
+        "prompt"
+      ],
+      "answer": "In eigenen Lernprojekten beschäftige ich mich mit lokal betriebenen Sprachmodellen über Ollama (u. a. bge-m3 für Embeddings und phi4 als Sprachmodell). Der Fokus liegt auf sauberem Dokumenten-Chunking, Ähnlichkeitssuche und datensouveränen RAG-Abläufen, bei denen Dokumente lokal verarbeitet werden. Dabei trenne ich unstrukturierte Texte (RAG) bewusst von strukturierten SQL-Tabellendaten.",
+      "previewType": "rag_flow",
+      "targetView": "architektur",
+      "targetSubtab": "ollama",
+      "targetNode": "ollama",
+      "actions": [
+        {
+          "label": "Architektur & Diagramm öffnen",
+          "view": "architektur",
+          "node": "ollama"
+        },
+        {
+          "label": "RAG-Beispielcode ansehen",
+          "view": "architektur",
+          "subtab": "ollama"
+        }
+      ]
+    },
+    {
+      "id": "sql_db",
+      "title": "Relationale Datenbanken & SQL",
+      "category": "Datenbanken",
+      "keywords": [
+        "sql",
+        "datenbank",
+        "datenbanken",
+        "db",
+        "relational",
+        "tabelle",
+        "tabellen",
+        "join",
+        "joins",
+        "view",
+        "views",
+        "stored",
+        "procedure",
+        "procedures",
+        "subselect",
+        "abfrage",
+        "abfragen",
+        "datenmodell",
+        "modellierung",
+        "schema",
+        "normalisierung",
+        "read-only",
+        "parameter",
+        "sicherheit"
+      ],
+      "answer": "SQL gehört zu den Schwerpunkten meiner Umschulung: relationale Datenmodellierung, komplexe Abfragen, Joins, Subselects, Views und Stored Procedures. Im Zusammenspiel mit KI gilt für mich ein klares Prinzip: Ein Sprachmodell greift niemals blind direkt auf produktive Tabellen zu. Dazwischen liegt immer eine kontrollierte C#/.NET-Schicht mit Read-Only-Views, parametrisierten Abfragen und klarer Berechtigungsprüfung.",
+      "previewType": "sql_stats",
+      "targetView": "architektur",
+      "targetSubtab": "sql",
+      "targetNode": "sql",
+      "actions": [
+        {
+          "label": "SQL-Beispielcode öffnen",
+          "view": "architektur",
+          "subtab": "sql"
+        },
+        {
+          "label": "Datenfluss im Diagramm",
+          "view": "architektur",
+          "node": "sql"
+        }
+      ]
+    },
+    {
+      "id": "csharp_dotnet",
+      "title": "C#, .NET, OOP & Entity Framework Core",
+      "category": "Backend & OOP",
+      "keywords": [
+        "c#",
+        "csharp",
+        "dotnet",
+        ".net",
+        "ef",
+        "entity",
+        "framework",
+        "core",
+        "oop",
+        "objektorientiert",
+        "backend",
+        "schnittstelle",
+        "schnittstellen",
+        "api",
+        "interface",
+        "linq",
+        "klassen",
+        "software",
+        "programmieren",
+        "entwicklung",
+        "anwendungsentwicklung",
+        "visual studio"
+      ],
+      "answer": "Mein Schwerpunkt in der Backend-Entwicklung liegt auf C# mit .NET: objektorientierte Programmierung (Klassen, Interfaces, klare Zuständigkeiten), Datenanbindung mit Entity Framework Core und LINQ sowie strukturierte Fehlerbehandlung. Im Praktikum möchte ich diese Grundlagen bei realen Fachanwendungen, APIs, Tests und Code-Reviews vertiefen.",
+      "previewType": "skill_pills",
+      "pills": [
+        "C# / .NET",
+        "OOP & Interfaces",
+        "Entity Framework Core",
+        "LINQ",
+        "Visual Studio",
+        "Git / GitHub"
+      ],
+      "targetView": "architektur",
+      "targetSubtab": "csharp",
+      "targetNode": "backend",
+      "actions": [
+        {
+          "label": "C# / EF Core Beispiel ansehen",
+          "view": "architektur",
+          "subtab": "csharp"
+        },
+        {
+          "label": "Alle Kompetenzen öffnen",
+          "view": "kompetenzen",
+          "filter": "backend"
+        }
+      ]
+    },
+    {
+      "id": "frontend_web",
+      "title": "Frontend & Web-Grundlagen",
+      "category": "Frontend",
+      "keywords": [
+        "frontend",
+        "html",
+        "html5",
+        "css",
+        "css3",
+        "js",
+        "javascript",
+        "java",
+        "web",
+        "webseite",
+        "browser",
+        "ui",
+        "ux",
+        "oberfläche",
+        "responsive",
+        "design",
+        "github pages",
+        "portfolio",
+        "layout",
+        "seitenleiste"
+      ],
+      "answer": "Auch das Frontend decke ich mit HTML5, CSS3 und JavaScript (sowie Grundlagen in Java) ab. Diese Portfolio-Seite selbst zeigt bewusst, wie eine ruhige, responsive Weboberfläche ohne schwere Frameworks, Cookies oder externe CDNs funktioniert – inklusive sauberer Trennung von Struktur (HTML), Darstellung (CSS), Logik (JS) und Daten (JSON).",
+      "previewType": "skill_pills",
+      "pills": [
+        "HTML5 (semantisch)",
+        "CSS3 / Responsive",
+        "JavaScript (ES6+)",
+        "JSON-Datenmodell",
+        "Java-Grundlagen"
+      ],
+      "targetView": "architektur",
+      "targetSubtab": "frontend",
+      "targetNode": "frontend",
+      "actions": [
+        {
+          "label": "JS-Adapter-Snippet ansehen",
+          "view": "architektur",
+          "subtab": "frontend"
+        },
+        {
+          "label": "Seiten-Architektur erklären",
+          "view": "kontakt"
+        }
+      ]
+    },
+    {
+      "id": "windows_environment",
+      "title": "Windows-Umfeld & IT-Grundlagen",
+      "category": "Systemumfeld",
+      "keywords": [
+        "windows",
+        "ad",
+        "active directory",
+        "gpo",
+        "gruppenrichtlinien",
+        "firewall",
+        "client",
+        "arbeitsplatz",
+        "office",
+        "word",
+        "excel",
+        "powerpoint",
+        "behörde",
+        "unternehmen",
+        "netzwerk",
+        "system",
+        "git",
+        "github"
+      ],
+      "answer": "Für Unternehmens- und Behördenarbeitsplätze arbeite ich vertraut im Windows-Umfeld: Visual Studio, Active Directory (AD), Gruppenrichtlinien (GPO), Firewall-Grundlagen, Git/GitHub sowie MS Office. Da die meisten Fachanwender an Windows-Arbeitsplätzen sitzen, achte ich bei Software auf klare Abläufe und einfache Bedienbarkeit.",
+      "previewType": "skill_pills",
+      "pills": [
+        "Windows Client & Server",
+        "Active Directory",
+        "GPO & Firewall-Basics",
+        "Visual Studio",
+        "Git / GitHub"
+      ],
+      "targetView": "kompetenzen",
+      "targetFilter": "system",
+      "actions": [
+        {
+          "label": "Systemumfeld in Kompetenzen",
+          "view": "kompetenzen",
+          "filter": "system"
+        }
+      ]
+    },
+    {
+      "id": "linux_lpic",
+      "title": "LPIC-1 Zertifikat & Backend-Betrieb",
+      "category": "Systemumfeld",
+      "keywords": [
+        "linux",
+        "lpi",
+        "lpic",
+        "lpic-1",
+        "zertifikat",
+        "zertifizierung",
+        "debian",
+        "bash",
+        "docker",
+        "container",
+        "server",
+        "betrieb",
+        "shell"
+      ],
+      "answer": "Mein Fokus liegt klar auf der Anwendungsentwicklung (nicht auf reiner Systemadministration). Ergänzend habe ich im Juni 2026 die Zertifizierung LPIC-1 (Linux Professional Institute) bestanden und bringe Grundlagen in Linux/Bash und Docker mit – hilfreich, um zu verstehen, wie Backend-Dienste, Datenbanken und Container im Betrieb stabil laufen.",
+      "previewType": "certificate",
+      "targetView": "kompetenzen",
+      "targetFilter": "system",
+      "actions": [
+        {
+          "label": "Zertifikat & Umfeld ansehen",
+          "view": "kompetenzen",
+          "filter": "system"
+        },
+        {
+          "label": "Zum Werdegang",
+          "view": "werdegang"
+        }
+      ]
+    },
+    {
+      "id": "career_compass",
+      "title": "Karriere-Kompass: Weg zum AI & Data Architect",
+      "category": "Karriere-Kompass",
+      "keywords": [
+        "ziel",
+        "zukunft",
+        "karriere",
+        "plan",
+        "masterplan",
+        "kompass",
+        "fahrplan",
+        "roadmap",
+        "entwicklung",
+        "perspektive",
+        "architekt",
+        "architect",
+        "data engineer",
+        "devops",
+        "cloud",
+        "mlops",
+        "python",
+        "warum",
+        "wohin",
+        "langfristig"
+      ],
+      "answer": "Ich denke langfristig, bleibe aber realistisch beim aktuellen Stand. Mein 5-Stufen-Fahrplan startet jetzt beim Fundament (FIAE-Umschulung: C#/.NET, SQL, Web, Windows/AD, LPIC-1), geht über das Praktikum und Software Engineering (Clean Code, APIs, Tests, Python) weiter zu DevOps/Cloud (Docker, CI/CD) und Data Engineering (ETL/ELT, Datenqualität, Governance). Das langfristige Ziel ist AI & Data Architect für sichere, datenschutzkonforme Daten- und KI-Plattformen.",
+      "previewType": "roadmap_mini",
+      "targetView": "kompass",
+      "actions": [
+        {
+          "label": "5-Stufen-Kompass öffnen",
+          "view": "kompass"
+        }
+      ]
+    },
+    {
+      "id": "work_experience",
+      "title": "Berufserfahrung vor der IT (Thyssenkrupp & Licatec)",
+      "category": "Werdegang",
+      "keywords": [
+        "beruf",
+        "erfahrung",
+        "berufserfahrung",
+        "thyssen",
+        "thyssenkrupp",
+        "kuka",
+        "roboter",
+        "maschine",
+        "anlage",
+        "anlagenführer",
+        "licatec",
+        "vorher",
+        "quereinstieg",
+        "quereinsteiger",
+        "störung",
+        "wartung",
+        "instandhaltung",
+        "praxis",
+        "stärke",
+        "stärken"
+      ],
+      "answer": "Vor meiner Umschulung habe ich fast neun Jahre bei Thyssenkrupp Federn und Stabilisatoren GmbH (07/2016 – 05/2025) gearbeitet – unter anderem als Maschinen- und Anlagenführer mit Verantwortung für Störungsanalysen sowie Bedienung und Wartung von Kuka-Robotern. Davor war ich Produktionsmitarbeiter bei Licatec (04/2015 – 07/2016). Daraus bringe ich ruhige, systematische Fehlersuche, Zuverlässigkeit und Denken in stabilen Prozessen mit in die IT.",
+      "previewType": "experience_mini",
+      "targetView": "werdegang",
+      "actions": [
+        {
+          "label": "Vollständigen Werdegang ansehen",
+          "view": "werdegang"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "Umschulung & Schulbildung",
+      "category": "Werdegang",
+      "keywords": [
+        "ausbildung",
+        "umschulung",
+        "heuer",
+        "akademie",
+        "bochum",
+        "schule",
+        "abschluss",
+        "fachhochschulreife",
+        "fachabi",
+        "kaufmannsschule",
+        "hagen",
+        "hohenlimburg",
+        "note",
+        "vorkurs",
+        "bildung",
+        "studium"
+      ],
+      "answer": "Seit Februar 2026 absolviere ich die verkürzte Umschulung zum Fachinformatiker für Anwendungsentwicklung bei der IT Akademie Dr. Heuer in Bochum (vorab Vorkurs von November 2025 bis Februar 2026). Meinen schulischen Abschluss – die Fachhochschulreife (Höhere Handelsschule, Schwerpunkt Betriebswirtschaft, Note 2,6) – habe ich 2011 an der Kaufmannsschule II in Hagen-Hohenlimburg erworben.",
+      "previewType": "experience_mini",
+      "targetView": "werdegang",
+      "actions": [
+        {
+          "label": "Werdegang & Stationen öffnen",
+          "view": "werdegang"
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": "Sprachkenntnisse",
+      "category": "Profil",
+      "keywords": [
+        "sprache",
+        "sprachen",
+        "deutsch",
+        "englisch",
+        "spanisch",
+        "türkisch",
+        "fremdsprache",
+        "fremdsprachen",
+        "sprachkenntnisse"
+      ],
+      "answer": "Ich spreche Deutsch, Türkisch, Spanisch und Englisch in Wort und Schrift (im Abschlusszeugnis der Höheren Handelsschule z. B. Spanisch „sehr gut“).",
+      "previewType": "skill_pills",
+      "pills": [
+        "Deutsch",
+        "Türkisch",
+        "Spanisch",
+        "Englisch"
+      ],
+      "targetView": "kompetenzen",
+      "actions": [
+        {
+          "label": "Zu den Kompetenzen",
+          "view": "kompetenzen"
+        }
+      ]
+    },
+    {
+      "id": "internship_contact",
+      "title": "Praktikumszeitraum & Kontakt",
+      "category": "Kontakt",
+      "keywords": [
+        "praktikum",
+        "zeitraum",
+        "wann",
+        "datum",
+        "beginn",
+        "ende",
+        "dauer",
+        "kontakt",
+        "email",
+        "e-mail",
+        "mail",
+        "erreichen",
+        "telefon",
+        "nummer",
+        "adresse",
+        "ort",
+        "wohnort",
+        "ennepetal",
+        "nrw",
+        "github",
+        "bewerbung",
+        "frei",
+        "verfügbar"
+      ],
+      "answer": "Mein 6-monatiges betriebliches Pflichtpraktikum findet vom 05.05.2027 bis zum 31.10.2027 statt. Du erreichst mich per E-Mail unter Burak-Oezdamar@hotmail.com oder über GitHub (github.com/BxOezdamar). Aus Datenschutzgründen stehen Telefonnummer, Wohnanschrift und Zeugnisse nicht öffentlich hier, sondern direkt in den Bewerbungsunterlagen.",
+      "previewType": "contact_card",
+      "targetView": "kontakt",
+      "actions": [
+        {
+          "label": "Kontaktbereich öffnen",
+          "view": "kontakt"
+        }
+      ]
+    },
+    {
+      "id": "site_architecture",
+      "title": "Warum kein externes LLM im Browser?",
+      "category": "Transparenz",
+      "keywords": [
+        "seite",
+        "portfolio",
+        "sicherheit",
+        "api-key",
+        "apikey",
+        "key",
+        "token",
+        "tracker",
+        "cookie",
+        "cookies",
+        "dsgvo",
+        "github pages",
+        "statisch",
+        "architektur",
+        "wie funktioniert",
+        "echte ki",
+        "echtes modell",
+        "adapter",
+        "proxy",
+        "code"
+      ],
+      "answer": "Diese Seite läuft bewusst als reines statisches Projekt auf GitHub Pages (HTTPS). Ein API-Key im Browser-JavaScript wäre in Sekunden auslesbar und ein echtes Sicherheitsrisiko. Deshalb sucht dieser Assistent lokal in einer geprüften wissen.json – schnell, datenschutzfreundlich, ohne Cookies/Tracker und ohne Halluzinationsrisiko. Über das gekapselte Adapter-Interface in app.js ließe sich später sauber ein serverseitiger LLM-Proxy ergänzen.",
+      "previewType": "transparency",
+      "targetView": "kontakt",
+      "actions": [
+        {
+          "label": "Architekturentscheidung lesen",
+          "view": "kontakt"
+        },
+        {
+          "label": "JS-Adapter-Code ansehen",
+          "view": "architektur",
+          "subtab": "frontend"
+        }
+      ]
+    },
+    {
+      "id": "strengths_profile",
+      "title": "Kurzprofil & Arbeitsweise",
+      "category": "Profil",
+      "keywords": [
+        "wer",
+        "burak",
+        "özdamar",
+        "profil",
+        "über dich",
+        "vorstellung",
+        "zusammenfassung",
+        "kurzprofil",
+        "arbeitsweise",
+        "softskills",
+        "team",
+        "zuverlässig",
+        "sorgfalt",
+        "warum dich",
+        "einstellen",
+        "warum praktikum"
+      ],
+      "answer": "Ich bin Burak Özdamar aus Ennepetal (NRW), aktuell in der verkürzten Umschulung zum Fachinformatiker für Anwendungsentwicklung. Ich kombiniere solide Grundlagen in C#/.NET, SQL, Web und Windows-Umfeld (plus LPIC-1) mit neun Jahren Industrie- und Störungsanalyse-Erfahrung. Mein Anspruch: zuerst die Mechanismen sauber verstehen, dann pragmatisch und zuverlässig umsetzen.",
+      "previewType": "skill_pills",
+      "pills": [
+        "Analytische Fehlersuche",
+        "Zuverlässig & ruhig",
+        "Strukturiert",
+        "Lernbereit",
+        "Praxiserfahren"
+      ],
+      "targetView": "werdegang",
+      "actions": [
+        {
+          "label": "Werdegang ansehen",
+          "view": "werdegang"
+        },
+        {
+          "label": "Karriere-Kompass öffnen",
+          "view": "kompass"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Visual Studio & Windows
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+bin/
+obj/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Lokale Umgebung / Sicherheitsnetz
+.env
+*.env
+*.log
