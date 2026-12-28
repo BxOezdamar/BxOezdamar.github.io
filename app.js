@@ -24,6 +24,74 @@
   },
   "entries": [
     {
+      "id": "it_skills_overview",
+      "title": "IT-Skills & Kompetenz-Überblick",
+      "category": "Kompetenzen",
+      "keywords": [
+        "it-skills",
+        "it skills",
+        "it-kenntnisse",
+        "it kenntnisse",
+        "it-fähigkeiten",
+        "it fähigkeiten",
+        "it-wissen",
+        "it",
+        "skills",
+        "skill",
+        "fähigkeiten",
+        "fähigkeit",
+        "kompetenzen",
+        "kompetenz",
+        "fertigkeiten",
+        "tech-stack",
+        "tech stack",
+        "stack",
+        "technologien",
+        "technologie",
+        "programmiersprachen",
+        "programmiersprache",
+        "programmierkenntnisse",
+        "coding",
+        "tools",
+        "werkzeuge",
+        "qualifikationen",
+        "qualifikation",
+        "was kann",
+        "was beherrscht",
+        "was gelernt",
+        "erlernt",
+        "handwerkszeug",
+        "alle skills",
+        "skills überblick",
+        "überblick skills",
+        "kenntnisse"
+      ],
+      "answer": "Mein Schwerpunkt in der Umschulung zum Fachinformatiker für Anwendungsentwicklung liegt auf C# / .NET (OOP, Interfaces, Entity Framework Core, LINQ), relationalen Datenbanken und SQL (Joins, Subselects, Views, Stored Procedures) sowie Web-Grundlagen (HTML5, CSS3, JavaScript). Ergänzend arbeite ich im Windows-Umfeld (Visual Studio, Active Directory, GPO, Firewall-Basics, Git/GitHub), bringe die Zertifizierung LPIC-1 (06/2026) mit kompakten Linux-/Docker-Grundlagen mit und sammle Praxis in eigenen lokalen KI-/RAG-Projekten mit Ollama (bge-m3, phi4).",
+      "previewType": "skill_pills",
+      "pills": [
+        "C# / .NET & EF Core",
+        "SQL (Views, Joins)",
+        "HTML5 / CSS3 / JS",
+        "Ollama (RAG)",
+        "Windows / AD",
+        "Git / GitHub",
+        "LPIC-1 (06/2026)"
+      ],
+      "targetView": "kompetenzen",
+      "targetFilter": "all",
+      "actions": [
+        {
+          "label": "Alle Kompetenzen öffnen",
+          "view": "kompetenzen",
+          "filter": "all"
+        },
+        {
+          "label": "Lokale KI & SQL Architektur",
+          "view": "architektur"
+        }
+      ]
+    },
+    {
       "id": "ollama_rag",
       "title": "Lokale KI & RAG (Ollama)",
       "category": "Lokale KI",
@@ -384,18 +452,19 @@
         "umschulung",
         "heuer",
         "akademie",
-        "bochum",
         "schule",
         "abschluss",
         "fachhochschulreife",
         "fachabi",
         "kaufmannsschule",
-        "hagen",
         "hohenlimburg",
         "note",
         "vorkurs",
         "bildung",
-        "studium"
+        "studium",
+        "kaufmannsschule hagen",
+        "dr heuer bochum",
+        "it akademie"
       ],
       "answer": "Seit Februar 2026 absolviere ich die verkürzte Umschulung zum Fachinformatiker für Anwendungsentwicklung bei der IT Akademie Dr. Heuer in Bochum (vorab Vorkurs von November 2025 bis Februar 2026). Meinen schulischen Abschluss – die Fachhochschulreife (Höhere Handelsschule, Schwerpunkt Betriebswirtschaft, Note 2,6) – habe ich 2011 an der Kaufmannsschule II in Hagen-Hohenlimburg erworben.",
       "previewType": "experience_mini",
@@ -523,22 +592,28 @@
       "title": "Kurzprofil & Arbeitsweise",
       "category": "Profil",
       "keywords": [
+        "wer ist",
         "wer",
-        "burak",
-        "özdamar",
-        "profil",
         "über dich",
+        "über burak",
+        "ueber dich",
+        "ueber burak",
         "vorstellung",
         "zusammenfassung",
         "kurzprofil",
+        "profil",
         "arbeitsweise",
         "softskills",
+        "soft skills",
+        "charakter",
         "team",
         "zuverlässig",
         "sorgfalt",
         "warum dich",
         "einstellen",
-        "warum praktikum"
+        "warum praktikum",
+        "persönlichkeit",
+        "stärken"
       ],
       "answer": "Ich bin Burak Özdamar aus Ennepetal (NRW), aktuell in der verkürzten Umschulung zum Fachinformatiker für Anwendungsentwicklung. Ich kombiniere solide Grundlagen in C#/.NET, SQL, Web und Windows-Umfeld (plus LPIC-1) mit neun Jahren Industrie- und Störungsanalyse-Erfahrung. Mein Anspruch: zuerst die Mechanismen sauber verstehen, dann pragmatisch und zuverlässig umsetzen.",
       "previewType": "skill_pills",
@@ -862,6 +937,19 @@
   // ------------------------------------------------------------------------
   // 6. Lokales Mini-RAG (wissen.json) + AssistantAdapter
   // ------------------------------------------------------------------------
+  const STOPWORDS = new Set([
+    "und", "oder", "aber", "der", "die", "das", "ein", "eine", "einen", "einem", "einer",
+    "ist", "sind", "war", "wie", "was", "wo", "wann", "mit", "bei", "von", "vom",
+    "fuer", "ich", "mir", "mich", "sich", "auf", "dem", "den", "des", "als", "hat",
+    "haben", "kann", "gibt", "er", "sie", "es", "du", "im", "in", "zu", "zum", "zur",
+    "bezogen", "welche", "welcher", "welches", "alle", "noch", "auch", "schon", "so",
+    "seine", "seinen", "seiner", "burak", "buraks", "oezdamar"
+  ]);
+
+  const GENERIC_KEYWORDS = new Set([
+    "kenntnisse", "it", "profil", "system", "code", "sprachen", "wissen", "tools"
+  ]);
+
   function normalizeText(str) {
     return String(str || "")
       .toLowerCase()
@@ -876,46 +964,76 @@
 
   function tokenize(str) {
     return normalizeText(str)
+      .replace(/-/g, " ")
       .split(" ")
-      .filter((w) => w.length >= 2 && !["und", "der", "die", "das", "ein", "eine", "ist", "wie", "was", "wer", "mit", "bei", "von", "für", "fur", "ich", "mir", "sich", "auf", "dem", "den", "des", "als", "hat", "er", "du", "im", "in", "zu"].includes(w));
+      .filter((w) => w.length >= 2 && !STOPWORDS.has(w));
   }
 
   function localRetrieve(userQuery, kb) {
-    const normQuery = normalizeText(userQuery);
+    const normQuery = normalizeText(userQuery).replace(/-/g, " ");
+    const paddedQuery = " " + normQuery + " ";
     const tokens = tokenize(userQuery);
 
     if (!normQuery || !kb || !Array.isArray(kb.entries)) {
       return null;
     }
 
+    // Reine Namenssuche ("Burak" / "Burak Özdamar") -> Kurzprofil
+    if (tokens.length === 0 && (paddedQuery.includes(" burak ") || paddedQuery.includes(" oezdamar "))) {
+      const profile = kb.entries.find((e) => e.id === "strengths_profile");
+      if (profile) return { matched: true, score: 5, ...profile };
+    }
+
     const scored = kb.entries.map((entry) => {
       let score = 0;
-      const normTitle = normalizeText(entry.title);
-      const normAnswer = normalizeText(entry.answer);
+      const normTitle = normalizeText(entry.title).replace(/-/g, " ");
+      const normAnswer = normalizeText(entry.answer).replace(/-/g, " ");
 
-      // Exakte Phrasen- oder Schlüsselworttreffer
       (entry.keywords || []).forEach((kw) => {
-        const normKw = normalizeText(kw);
+        const normKw = normalizeText(kw).replace(/-/g, " ");
         if (!normKw) return;
+        const isGeneric = GENERIC_KEYWORDS.has(normKw);
 
         if (normQuery === normKw) {
-          score += 12;
-        } else if (normQuery.includes(normKw)) {
-          score += normKw.length >= 4 ? 7 : 4.5;
+          score += 14;
+        } else if (paddedQuery.includes(" " + normKw + " ")) {
+          // Ganze Wort-/Phrasengrenze verhindert z. B. "ki" in "skills"
+          if (normKw.includes(" ")) {
+            score += 9.5;
+          } else if (isGeneric) {
+            score += 3.0;
+          } else if (normKw.length >= 4) {
+            score += 7.5;
+          } else {
+            score += 5.5;
+          }
         } else {
+          // Teilwort-Treffer nur für längere deutsche Komposita (>= 5 Zeichen)
           tokens.forEach((tok) => {
             if (tok === normKw) {
-              score += 5.5;
-            } else if (tok.length >= 4 && (normKw.startsWith(tok) || tok.startsWith(normKw))) {
-              score += 2.6;
+              score += isGeneric ? 3.0 : 6.0;
+            } else if (
+              !isGeneric &&
+              !normKw.includes(" ") &&
+              tok.length >= 5 &&
+              normKw.length >= 5 &&
+              (normKw.includes(tok) || tok.includes(normKw))
+            ) {
+              score += 3.2;
             }
           });
         }
       });
 
       tokens.forEach((tok) => {
-        if (tok.length >= 3 && normTitle.includes(tok)) score += 2.2;
-        if (tok.length >= 4 && normAnswer.includes(tok)) score += 0.9;
+        if (tok.length >= 3 && (" " + normTitle + " ").includes(" " + tok + " ")) {
+          score += 2.2;
+        } else if (tok.length >= 5 && normTitle.includes(tok)) {
+          score += 1.5;
+        }
+        if (tok.length >= 4 && (" " + normAnswer + " ").includes(" " + tok + " ")) {
+          score += 0.9;
+        }
       });
 
       return { entry, score };
@@ -943,7 +1061,7 @@
     };
   }
 
-  // Austauschbare Schnittstelle (Adapter-Muster)
+    // Austauschbare Schnittstelle (Adapter-Muster)
   const AssistantAdapter = {
     async query(userText, kb) {
       return localRetrieve(userText, kb);

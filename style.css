@@ -620,6 +620,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   outline: none;
 }
 
+.chat-input:focus-visible {
+  outline: none;
+}
+
 .chat-input::placeholder {
   color: var(--text-soft);
 }
@@ -1505,8 +1509,4 @@ pre {
     display: block !important;
     page-break-after: always;
   }
-}
-
-.chat-input:focus-visible {
-    outline: none;
 }
