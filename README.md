@@ -6,33 +6,27 @@ Statische Portfolio-Webseite für mein **6-monatiges betriebliches Pflichtprakti
 
 ## Inhalt & Konzept
 
-Die Seite verbindet eine klassische, manuell bedienbare Seitenleisten-Navigation mit einem lokalen Frage- und Navigations-Assistenten:
-
-- **Start & Assistent:** Einstieg mit Schnellfragen, direkter Themennavigation und kompakten Vorschaukarten auf alle Bereiche.
-- **Lokale KI & SQL:** Interaktives Architektur-Schaubild (*Frontend -> C#/.NET -> EF Core & SQL / Ollama RAG*), Abgrenzung zwischen strukturierten SQL-Daten und unstrukturiertem RAG sowie kommentierte Beispiel-Snippets.
-- **Kompetenzen:** Ehrliche Einordnung ohne künstliche Prozentbalken (Schwerpunkt Anwendung, Datenbanken und Windows-Umfeld; LPIC-1 und Backend-Grundlagen bewusst kompakt).
-- **Karriere-Kompass:** Realistischer 5-Stufen-Fahrplan vom aktuellen Ausbildungsstand bis zum langfristigen Ziel **AI & Data Architect**.
-- **Werdegang:** Kompakter Überblick über Umschulung, Berufserfahrung bei Thyssenkrupp und übertragbare Stärken.
-- **Kontakt & Architektur:** Kontaktdaten ohne unnötige Veröffentlichung sensibler Unterlagen sowie transparente Beschreibung der Seiten-Architektur.
+- **Start & Assistent:** Ruhiges Chat-Interface mit dezenten Übergängen, kurzer Denkpause (~1,2 s) samt Tipp-Indikator, Schnellfragen und Vorschaukarten auf alle Bereiche.
+- **Lokale KI & SQL:** Interaktives Architektur-Schaubild (*Frontend -> C#/.NET -> SQL / Ollama RAG*) sowie kommentierte Beispiel-Snippets.
+- **Kompetenzen:** Ehrliche Einordnung ohne künstliche Prozentbalken (Schwerpunkt C#/.NET, SQL, Windows-Umfeld; LPIC-1 kompakt ergänzt).
+- **Karriere-Kompass:** 5-Stufen-Fahrplan bis zum langfristigen Ziel **AI & Data Architect**.
+- **Werdegang & Kontakt:** Kompakter Überblick ohne öffentliche Telefonnummer oder Zeugnisse.
 
 ## Dateistruktur
 
 ```text
 BxOezdamar.github.io/
-├── index.html     # Semantische Struktur, Seitenleiste, Ansichten & SVG-Diagramme
-├── style.css      # Responsive Gestaltung (Hell-Standard + optionaler Dark Mode)
-├── app.js         # Navigation, Code-Tabs, Filter & lokaler Retrieval-Assistent
-├── wissen.json    # Strukturierte, gepflegte Wissensbasis für den Assistenten
+├── index.html     # Struktur, Seitenleiste (inkl. Profilfoto-Einbindung) & SVG-Diagramme
+├── style.css      # Responsive Gestaltung, sanftes Avatar-Framing & dezente Animationen
+├── app.js         # Navigation, Code-Tabs, Denkpause & lokaler Retrieval-Assistent
+├── wissen.json    # Gepflegte Wissensbasis für den Assistenten
+├── profil.jpg     # Profilfoto für die Seitenleiste (lokal im Repo)
 ├── .gitignore     # Ignoriert Editor- und Systemdateien (.vs, .vscode, Thumbs.db)
 └── README.md      # Diese Projektbeschreibung
 ```
 
 ## Bewusste Architekturentscheidung
 
-- **Reines statisches Hosting (GitHub Pages / HTTPS):** Es läuft bewusst kein Backend und es liegen **keine API-Keys im Client-Code**.
-- **Datenschutz & Zuverlässigkeit:** Keine Cookies, keine externen Tracker, keine externen Font-CDNs – die Seite funktioniert auch in restriktiven Unternehmens- und Behördennetzwerken sofort.
-- **Erweiterbarkeit:** Der lokale Retrieval-Assistent arbeitet über ein gekapseltes Adapter-Objekt (`AssistantAdapter`). Dadurch lässt sich bei Bedarf später sauber ein serverseitiger LLM-Proxy anbinden, ohne die Oberfläche umbauen zu müssen.
-
-## Hinweis zu den Code-Beispielen
-
-Die dargestellten SQL-, C#/.NET- und Ollama-Ausschnitte sind bewusst vereinfachte, kommentierte **Architektur-Beispiele** zur Veranschaulichung meiner Lerninhalte und enthalten keine Produktiv- oder Personendaten.
+- **Statisches Hosting (GitHub Pages / HTTPS):** Keine API-Keys im Client-Code, keine Cookies, keine externen Tracker oder Font-CDNs.
+- **Erweiterbar:** Gekapselter `AssistantAdapter` in `app.js` erlaubt später eine saubere Server-Proxy-Anbindung ohne UI-Umbau.
+- **Profilfoto:** Bindet die lokale Datei `profil.jpg` mit weichem Randübergang und automatischem `BÖ`-Fallback ein.

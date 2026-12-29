@@ -6,7 +6,7 @@
   <meta name="description" content="Bewerbungs-Portfolio von Burak Özdamar – Fachinformatiker für Anwendungsentwicklung (C#/.NET, SQL, lokale KI/RAG, Windows-Umfeld, LPIC-1).">
   <meta name="referrer" content="no-referrer">
   <title>Burak Özdamar – Portfolio Anwendungsentwicklung</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
@@ -23,16 +23,32 @@
       </button>
       <div class="mobile-title">Burak Özdamar · Portfolio</div>
       <button type="button" class="theme-toggle" data-theme-btn aria-label="Farbschema wechseln">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
         </svg>
       </button>
     </header>
 
-    <!-- Linke Seitenleiste (manuelle Navigation) -->
+    <!-- Linke Seitenleiste -->
     <aside class="sidebar" id="sidebar" aria-label="Hauptnavigation">
       <div class="sidebar-brand">
-        <div class="monogram" aria-hidden="true">BÖ</div>
+        <div class="avatar-frame" id="brandAvatar">
+          <div class="avatar-inner">
+            <img
+              src="profil.jpg"
+              alt="Profilfoto von Burak Özdamar"
+              class="brand-photo"
+              id="brandPhoto"
+              loading="eager"
+              decoding="async"
+            >
+            <span class="monogram-fallback" aria-hidden="true">BÖ</span>
+          </div>
+        </div>
         <div class="brand-text">
           <strong>Burak Özdamar</strong>
           <span>Anwendungsentwicklung</span>
@@ -105,8 +121,12 @@
 
       <div class="sidebar-footer">
         <button type="button" class="theme-toggle" data-theme-btn aria-label="Farbschema wechseln">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
           <span data-theme-label>Dunkel</span>
         </button>
@@ -126,11 +146,10 @@
         <!-- ================= VIEW 1: START & ASSISTENT ================= -->
         <section id="view-start" class="view active" aria-labelledby="start-heading">
           <div class="hero-assistant">
-            <div class="hero-badge">Umschulung FIAE · Fokus Daten, C#/.NET &amp; lokale KI</div>
+            <div class="hero-badge">FIAE-Umschulung · C#/.NET · SQL · lokale KI</div>
             <h1 id="start-heading">Frag mich zu Buraks Profil</h1>
             <p>
-              Wähle links manuell einen Reiter oder stelle dem lokalen Portfolio-Assistenten eine Frage.
-              Er antwortet faktengetreu aus <code>wissen.json</code> und navigiert dich direkt zu passenden Diagrammen, Code-Einblicken und Stationen.
+              Direkt per Klick links navigieren oder hier kurz fragen – lokal beantwortet aus <code>wissen.json</code>.
             </p>
           </div>
 
@@ -143,9 +162,9 @@
                 type="text"
                 id="chatInput"
                 class="chat-input"
-                placeholder="z. B. „Wie trennt Burak SQL und Ollama?“, „Was ist sein Ziel?“ oder „Praktikumszeitraum?“"
+                placeholder="z. B. „Welche IT-Skills?“, „SQL &amp; Ollama?“ oder „Karriere-Ziel?“"
               >
-              <button type="submit" class="send-btn" aria-label="Frage absenden">
+              <button type="submit" class="send-btn" id="sendBtn" aria-label="Frage absenden">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -156,51 +175,50 @@
 
             <div class="chat-toolbar">
               <div class="prompt-chips" id="promptChips">
+                <button type="button" class="chip" data-prompt="Welche IT-Skills hat Burak?">IT-Skills</button>
                 <button type="button" class="chip" data-prompt="Wie funktioniert das lokale KI- und RAG-System mit Ollama?">Lokale KI &amp; RAG</button>
                 <button type="button" class="chip" data-prompt="Welche SQL- und C#/.NET-Kenntnisse bringt Burak mit?">SQL &amp; C#/.NET</button>
                 <button type="button" class="chip" data-prompt="Wohin will Burak langfristig (Karriere-Kompass)?">Karriere-Kompass</button>
                 <button type="button" class="chip" data-prompt="Welche Berufserfahrung hat er vor der IT gemacht?">Berufserfahrung</button>
-                <button type="button" class="chip" data-prompt="Warum läuft hier kein externes LLM im Browser?">Seiten-Sicherheit</button>
               </div>
-              <button type="button" class="reset-chat-btn" id="resetChatBtn" hidden>Verlauf leeren</button>
+              <button type="button" class="reset-chat-btn" id="resetChatBtn" hidden>Leeren</button>
             </div>
 
             <div class="data-source-note" id="dataSourceNote">
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
-              <span>Lokal im Browser · keine API-Keys, keine Cookies, keine externen Tracker</span>
+              <span>Lokal im Browser · keine API-Keys, keine Cookies, keine Tracker</span>
             </div>
           </div>
 
           <div class="section-subhead">
             <h2>Direkt-Überblick</h2>
-            <span>Jede Karte öffnet den passenden Reiter</span>
+            <span>Per Klick in den Bereich</span>
           </div>
 
           <div class="preview-grid">
-            <!-- Preview 1: Architektur -->
             <button type="button" class="preview-card" data-jump="architektur">
               <div class="preview-card-top">
                 <span class="preview-tag">Kernkonzept</span>
                 <span class="preview-arrow">Öffnen →</span>
               </div>
-              <h3>Lokale KI &amp; SQL-Architektur</h3>
-              <p>Klare Trennung zwischen unstrukturiertem RAG (Ollama: <code>bge-m3</code> / <code>phi4</code>) und kontrolliertem SQL-Zugriff über C#/.NET &amp; EF Core.</p>
-              <svg class="mini-diagram" viewBox="0 0 420 74" role="img" aria-label="Vereinfachter Datenfluss: UI zu C#/.NET zu SQL und Ollama">
+              <h3>Lokale KI &amp; SQL</h3>
+              <p>RAG (<code>bge-m3</code> / <code>phi4</code>) und SQL sauber über C#/.NET &amp; EF Core getrennt.</p>
+              <svg class="mini-diagram" viewBox="0 0 420 74" role="img" aria-label="Datenfluss: UI zu C#/.NET zu SQL und Ollama">
                 <rect x="2" y="16" width="84" height="42" rx="8" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.3"></rect>
                 <text x="44" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">Frontend</text>
                 <text x="44" y="48" text-anchor="middle" font-size="8.5" fill="var(--text-soft)">HTML/CSS/JS</text>
 
-                <line x1="86" y1="37" x2="112" y2="37" stroke="var(--accent)" stroke-width="1.6"></line>
+                <line class="flow-line" x1="86" y1="37" x2="112" y2="37" stroke="var(--accent)" stroke-width="1.6"></line>
                 <polygon points="112,33 119,37 112,41" fill="var(--accent)"></polygon>
 
                 <rect x="120" y="16" width="102" height="42" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"></rect>
                 <text x="171" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--primary)">C# / .NET</text>
                 <text x="171" y="48" text-anchor="middle" font-size="8.5" fill="var(--text-muted)">OOP &amp; EF Core</text>
 
-                <line x1="222" y1="29" x2="256" y2="21" stroke="var(--accent)" stroke-width="1.4"></line>
-                <line x1="222" y1="45" x2="256" y2="53" stroke="var(--accent)" stroke-width="1.4"></line>
+                <line class="flow-line" x1="222" y1="29" x2="256" y2="21" stroke="var(--accent)" stroke-width="1.4"></line>
+                <line class="flow-line" x1="222" y1="45" x2="256" y2="53" stroke="var(--accent)" stroke-width="1.4"></line>
 
                 <rect x="258" y="4" width="158" height="29" rx="7" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.3"></rect>
                 <text x="337" y="22" text-anchor="middle" font-size="10" font-weight="600" fill="var(--primary)">SQL-DB (Views &amp; Parameter)</text>
@@ -210,14 +228,13 @@
               </svg>
             </button>
 
-            <!-- Preview 2: Kompetenzen -->
             <button type="button" class="preview-card" data-jump="kompetenzen">
               <div class="preview-card-top">
                 <span class="preview-tag">Stand heute</span>
                 <span class="preview-arrow">Öffnen →</span>
               </div>
               <h3>Kompetenzen &amp; Zertifikat</h3>
-              <p>Ehrliche Einordnung ohne künstliche Prozentbalken – Schwerpunkt auf Anwendungsentwicklung, SQL und Windows-Umfeld; LPIC-1 kompakt ergänzt.</p>
+              <p>Ehrliche Stufen statt Prozentbalken – Windows-Fokus, LPIC-1 kompakt ergänzt.</p>
               <div class="pill-row">
                 <span class="pill accent">C# / .NET</span>
                 <span class="pill accent">SQL</span>
@@ -228,15 +245,14 @@
               </div>
             </button>
 
-            <!-- Preview 3: Karriere-Kompass -->
             <button type="button" class="preview-card" data-jump="kompass">
               <div class="preview-card-top">
                 <span class="preview-tag">Fahrplan</span>
                 <span class="preview-arrow">Öffnen →</span>
               </div>
-              <h3>Karriere-Kompass (5 Stufen)</h3>
-              <p>Realistischer Weg vom aktuellen Ausbildungsfundament über Software, DevOps und Data Engineering bis zum Ziel <strong>AI &amp; Data Architect</strong>.</p>
-              <svg class="mini-diagram" viewBox="0 0 420 56" role="img" aria-label="5-Stufen-Entwicklungsweg vom Fundament bis zum AI & Data Architect">
+              <h3>Karriere-Kompass</h3>
+              <p>5 Stufen vom FIAE-Fundament bis zum Ziel <strong>AI &amp; Data Architect</strong>.</p>
+              <svg class="mini-diagram" viewBox="0 0 420 56" role="img" aria-label="5-Stufen-Entwicklungsweg">
                 <line x1="34" y1="24" x2="386" y2="24" stroke="var(--border-strong)" stroke-width="2.5"></line>
                 <line x1="34" y1="24" x2="104" y2="24" stroke="var(--success)" stroke-width="2.5"></line>
                 <circle cx="34" cy="24" r="7" fill="var(--success)"></circle>
@@ -252,14 +268,13 @@
               </svg>
             </button>
 
-            <!-- Preview 4: Werdegang -->
             <button type="button" class="preview-card" data-jump="werdegang">
               <div class="preview-card-top">
-                <span class="preview-tag">Praxiserfahrung</span>
+                <span class="preview-tag">Praxis</span>
                 <span class="preview-arrow">Öffnen →</span>
               </div>
-              <h3>Werdegang &amp; Arbeitsweise</h3>
-              <p>9 Jahre Thyssenkrupp (Anlagenführung, Störungsanalyse, Kuka-Roboter) und bewusster Wechsel in die Software- und Datenentwicklung.</p>
+              <h3>Werdegang</h3>
+              <p>9 Jahre Thyssenkrupp (Störungsanalyse, Kuka-Roboter) → Wechsel in die IT.</p>
               <div class="pill-row">
                 <span class="pill">02/2026–heute Umschulung</span>
                 <span class="pill">2016–2025 Thyssenkrupp</span>
@@ -272,32 +287,27 @@
         <!-- ================= VIEW 2: LOKALE KI & SQL ================= -->
         <section id="view-architektur" class="view" aria-labelledby="arch-heading">
           <div class="view-header">
-            <span class="eyebrow">Kernprojekt &amp; Architektur</span>
-            <h1 id="arch-heading">Lokale KI (Ollama) &amp; SQL sauber zusammenspielen lassen</h1>
-            <p>
-              Klicke auf einen Baustein im Diagramm, um Aufgabe, Technik und Sicherheitsgrenze einzusehen.
-              Darunter findest du die Abgrenzung zwischen RAG und SQL sowie kommentierte Beispiel-Snippets.
-            </p>
+            <span class="eyebrow">Kernkonzept</span>
+            <h1 id="arch-heading">Lokale KI (Ollama) &amp; SQL</h1>
+            <p>Baustein anklicken für Aufgabe und Sicherheitsgrenze. Unten: Vergleich &amp; Beispielcode.</p>
           </div>
 
           <div class="card arch-card">
             <div class="arch-diagram-wrap">
-              <svg class="arch-svg" viewBox="0 0 860 220" role="img" aria-label="Interaktives Architekturdiagramm: Browser-UI, C#/.NET Backend, SQL-Datenbank, Ollama RAG, Geprüfte Antwort">
+              <svg class="arch-svg" viewBox="0 0 860 220" role="img" aria-label="Interaktives Architekturdiagramm">
                 <defs>
                   <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
                     <polygon points="0 0, 8 4, 0 8" fill="#1d5ca8"></polygon>
                   </marker>
                 </defs>
 
-                <!-- Connectors -->
-                <line x1="162" y1="110" x2="210" y2="110" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></line>
-                <path d="M 380 86 C 412 86, 412 58, 444 58" fill="none" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></path>
-                <path d="M 380 134 C 412 134, 412 162, 444 162" fill="none" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></path>
-                <path d="M 632 58 C 664 58, 664 95, 692 95" fill="none" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></path>
-                <path d="M 632 162 C 664 162, 664 125, 692 125" fill="none" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></path>
+                <line class="flow-line" x1="162" y1="110" x2="210" y2="110" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></line>
+                <path class="flow-line" d="M 380 86 C 412 86, 412 58, 444 58" fill="none" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></path>
+                <path class="flow-line" d="M 380 134 C 412 134, 412 162, 444 162" fill="none" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></path>
+                <path class="flow-line" d="M 632 58 C 664 58, 664 95, 692 95" fill="none" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></path>
+                <path class="flow-line" d="M 632 162 C 664 162, 664 125, 692 125" fill="none" stroke="#1d5ca8" stroke-width="2" marker-end="url(#arrowHead)"></path>
 
-                <!-- Node 1: Frontend -->
-                <g class="arch-node selected" data-node="frontend" tabindex="0" role="button" aria-label="Schicht 1: Frontend anzeigen">
+                <g class="arch-node selected" data-node="frontend" tabindex="0" role="button" aria-label="Schicht 1: Frontend">
                   <rect x="14" y="64" width="148" height="92" rx="12"></rect>
                   <text class="node-step" x="88" y="88" text-anchor="middle">SCHICHT 1</text>
                   <text class="node-title" x="88" y="110" text-anchor="middle">Frontend / UI</text>
@@ -305,40 +315,36 @@
                   <text class="node-sub" x="88" y="144" text-anchor="middle">Eingabe &amp; Anzeige</text>
                 </g>
 
-                <!-- Node 2: C#/.NET Backend -->
-                <g class="arch-node" data-node="backend" tabindex="0" role="button" aria-label="Schicht 2: C#/.NET Backend anzeigen">
+                <g class="arch-node" data-node="backend" tabindex="0" role="button" aria-label="Schicht 2: C#/.NET">
                   <rect x="214" y="54" width="166" height="112" rx="12"></rect>
                   <text class="node-step" x="297" y="79" text-anchor="middle">SCHICHT 2</text>
                   <text class="node-title" x="297" y="102" text-anchor="middle">C# / .NET Schicht</text>
-                  <text class="node-sub" x="297" y="122" text-anchor="middle">OOP · Interfaces · Validierung</text>
-                  <text class="node-sub" x="297" y="138" text-anchor="middle">EF Core &amp; Orchestrierung</text>
-                  <text class="node-sub" x="297" y="153" text-anchor="middle">(Kontrollpunkt / Rechte)</text>
+                  <text class="node-sub" x="297" y="122" text-anchor="middle">OOP · Interfaces</text>
+                  <text class="node-sub" x="297" y="138" text-anchor="middle">EF Core &amp; Validierung</text>
+                  <text class="node-sub" x="297" y="153" text-anchor="middle">(Kontrollpunkt)</text>
                 </g>
 
-                <!-- Node 3: SQL-DB -->
-                <g class="arch-node" data-node="sql" tabindex="0" role="button" aria-label="Pfad A: Relationale SQL-Datenbank anzeigen">
+                <g class="arch-node" data-node="sql" tabindex="0" role="button" aria-label="Pfad A: SQL-Datenbank">
                   <rect x="448" y="14" width="184" height="86" rx="12"></rect>
-                  <text class="node-step" x="540" y="38" text-anchor="middle">PFAD A · STRUKTURIERT</text>
+                  <text class="node-step" x="540" y="38" text-anchor="middle">PFAD A · FAKTEN</text>
                   <text class="node-title" x="540" y="59" text-anchor="middle">SQL-Datenbank</text>
                   <text class="node-sub" x="540" y="77" text-anchor="middle">Joins · Read-Only Views</text>
-                  <text class="node-sub" x="540" y="91" text-anchor="middle">Stored Procedures / Parameter</text>
+                  <text class="node-sub" x="540" y="91" text-anchor="middle">Parameter / Procedures</text>
                 </g>
 
-                <!-- Node 4: Ollama RAG -->
-                <g class="arch-node" data-node="ollama" tabindex="0" role="button" aria-label="Pfad B: Ollama RAG anzeigen">
+                <g class="arch-node" data-node="ollama" tabindex="0" role="button" aria-label="Pfad B: Ollama RAG">
                   <rect x="448" y="120" width="184" height="86" rx="12"></rect>
-                  <text class="node-step" x="540" y="144" text-anchor="middle">PFAD B · TEXTE / RAG</text>
-                  <text class="node-title" x="540" y="165" text-anchor="middle">Lokales LLM (Ollama)</text>
-                  <text class="node-sub" x="540" y="183" text-anchor="middle">Chunking · bge-m3 Embeddings</text>
+                  <text class="node-step" x="540" y="144" text-anchor="middle">PFAD B · TEXTE</text>
+                  <text class="node-title" x="540" y="165" text-anchor="middle">Ollama RAG</text>
+                  <text class="node-sub" x="540" y="183" text-anchor="middle">Chunking · bge-m3</text>
                   <text class="node-sub" x="540" y="197" text-anchor="middle">phi4 · Kontext-Antwort</text>
                 </g>
 
-                <!-- Node 5: Antwort -->
-                <g class="arch-node" data-node="output" tabindex="0" role="button" aria-label="Ausgabe: Quellenbelegte Antwort anzeigen">
+                <g class="arch-node" data-node="output" tabindex="0" role="button" aria-label="Ausgabe: Antwort">
                   <rect x="696" y="64" width="150" height="92" rx="12"></rect>
                   <text class="node-step" x="771" y="88" text-anchor="middle">AUSGABE</text>
                   <text class="node-title" x="771" y="110" text-anchor="middle">Geprüfte Antwort</text>
-                  <text class="node-sub" x="771" y="129" text-anchor="middle">Quellenhinweis &amp; Link</text>
+                  <text class="node-sub" x="771" y="129" text-anchor="middle">Quelle &amp; Direktlink</text>
                   <text class="node-sub" x="771" y="144" text-anchor="middle">Fallback bei Lücken</text>
                 </g>
               </svg>
@@ -346,10 +352,10 @@
 
             <div class="arch-inspector" id="archInspector">
               <h3 id="inspectorTitle">Schicht 1: Frontend / Benutzeroberfläche</h3>
-              <p id="inspectorDesc">Nimmt die Nutzerfrage entgegen, zeigt Ergebnisse verständlich an und hält manuelle Navigation immer sichtbar. Im Behörden- und Unternehmensalltag meist als Browser-App oder Windows-Client im Einsatz.</p>
+              <p id="inspectorDesc">Eingabe, übersichtliche Darstellung und dauerhafte Navigation – im Alltag meist im Browser oder auf Windows-Clients.</p>
               <div class="inspector-grid">
-                <div><strong>Technologien:</strong> <span id="inspectorTech">HTML5, CSS3, JavaScript (ES6+)</span></div>
-                <div><strong>Sicherheitsgrenze:</strong> <span id="inspectorSec">Keine API-Keys, keine direkte Datenbanklogik im Client, saubere Eingabe-Escapung.</span></div>
+                <div><strong>Technik:</strong> <span id="inspectorTech">HTML5, CSS3, JavaScript (ES6+)</span></div>
+                <div><strong>Schutz:</strong> <span id="inspectorSec">Keine API-Keys und keine direkte DB-Logik im Client.</span></div>
               </div>
             </div>
           </div>
@@ -358,56 +364,46 @@
             <div class="card compare-card">
               <h3><span class="preview-tag">Pfad A</span> Strukturierte Daten (SQL)</h3>
               <ul>
-                <li>Exakte Fakten: Status, Fristen, Zahlen, Zuständigkeiten, Referenzen.</li>
-                <li>Zugriff ausschließlich über <strong>EF Core / parametrisierte Abfragen</strong> und definierte Read-Only-Views.</li>
-                <li>Das Sprachmodell erhält nur den freigegebenen Auszug – <strong>keinen blinden Vollzugriff</strong> auf die Datenbank.</li>
+                <li>Exakte Fakten: Status, Fristen, Zahlen, Zuständigkeiten.</li>
+                <li>Zugriff nur über <strong>EF Core / Parameter</strong> und Read-Only-Views.</li>
+                <li>Kein direkter LLM-Vollzugriff auf produktive Tabellen.</li>
               </ul>
             </div>
             <div class="card compare-card">
-              <h3><span class="preview-tag">Pfad B</span> Unstrukturierte Texte (RAG)</h3>
+              <h3><span class="preview-tag">Pfad B</span> Texte &amp; Dokumente (RAG)</h3>
               <ul>
-                <li>Richtlinien, Handbücher, Fachdokumente und Notizen werden in handliche Abschnitte (Chunks) zerlegt.</li>
-                <li>Embeddings (<code>bge-m3</code>) finden semantisch passende Textstellen lokal ohne Cloud-Abfluss.</li>
-                <li>Das lokale Modell (<code>phi4</code>) formuliert daraus eine Antwort mit Fokus auf den übergebenen Kontext.</li>
+                <li>Dokumente werden lokal in handliche Abschnitte (Chunks) zerlegt.</li>
+                <li><code>bge-m3</code>-Embeddings finden passende Textstellen ohne Cloud.</li>
+                <li><code>phi4</code> antwortet fokussiert auf den übergebenen Kontext.</li>
               </ul>
             </div>
           </div>
 
-          <!-- Code Snippets -->
           <div class="card" id="codeCard">
             <div class="code-tabs-header">
-              <h2 style="margin:0; font-size:17px;">Code-Einblicke (Architektur-Beispiele)</h2>
+              <h2 style="margin:0; font-size:16.5px;">Code-Beispiele</h2>
               <div class="tab-buttons" role="tablist" aria-label="Codebeispiele">
                 <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-subtab="sql">SQL</button>
-                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-subtab="csharp">C# / .NET &amp; EF Core</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-subtab="csharp">C# / EF Core</button>
                 <button type="button" class="tab-btn" role="tab" aria-selected="false" data-subtab="ollama">Ollama / RAG</button>
                 <button type="button" class="tab-btn" role="tab" aria-selected="false" data-subtab="frontend">JS-Adapter</button>
               </div>
             </div>
 
-            <!-- SQL -->
             <div class="code-panel active" id="panel-sql" role="tabpanel">
-              <p class="code-caption">Vereinfachtes Beispiel: Read-Only-View mit Join, damit nachgelagerte Dienste nur freigegebene Datensätze abrufen.</p>
+              <p class="code-caption">Read-Only-View mit Join + parametrisierte Abfrage (Architektur-Beispiel).</p>
               <div class="code-block-wrap">
                 <div class="code-topbar">
-                  <span>schema_freigegebene_dokumente.sql · Architektur-Beispiel</span>
+                  <span>vw_freigegebene_dokumente.sql</span>
                   <button type="button" class="copy-btn" data-copy="code-sql">Kopieren</button>
                 </div>
-                <pre><code id="code-sql">-- Read-Only View: Nur aktive, freigegebene Dokumente für den Suchkontext
-CREATE VIEW vw_freigegebene_dokumente AS
-SELECT
-    d.DokumentId,
-    d.Titel,
-    f.BereichName,
-    d.Kurzfassung,
-    d.StandDatum
+                <pre><code id="code-sql">CREATE VIEW vw_freigegebene_dokumente AS
+SELECT d.DokumentId, d.Titel, f.BereichName, d.Kurzfassung, d.StandDatum
 FROM Dokumente d
-INNER JOIN Fachbereiche f
-    ON d.FachbereichId = f.FachbereichId
+INNER JOIN Fachbereiche f ON d.FachbereichId = f.FachbereichId
 WHERE d.IstFreigegeben = 1
   AND d.GueltigBis &gt;= CURRENT_DATE;
 
--- Parametrisierte Abfrage (statt dynamisch zusammengebauter SQL-Strings)
 SELECT DokumentId, Titel, Kurzfassung, StandDatum
 FROM vw_freigegebene_dokumente
 WHERE BereichName = @bereich
@@ -415,12 +411,11 @@ ORDER BY StandDatum DESC;</code></pre>
               </div>
             </div>
 
-            <!-- C# / EF Core -->
             <div class="code-panel" id="panel-csharp" role="tabpanel">
-              <p class="code-caption">Vereinfachtes Beispiel: Saubere OOP-Trennung über Interface, Entity Framework Core und <code>AsNoTracking()</code> für Lesezugriffe.</p>
+              <p class="code-caption">OOP-Interface mit EF Core und <code>AsNoTracking()</code> für Lesezugriffe.</p>
               <div class="code-block-wrap">
                 <div class="code-topbar">
-                  <span>DokumentService.cs · Architektur-Beispiel</span>
+                  <span>DokumentService.cs</span>
                   <button type="button" class="copy-btn" data-copy="code-csharp">Kopieren</button>
                 </div>
                 <pre><code id="code-csharp">public sealed record DokumentDto(int Id, string Titel, string Bereich, DateOnly Stand);
@@ -436,7 +431,6 @@ public sealed class DokumentAbfrageService(WissensDbContext db) : IDokumentAbfra
     public async Task&lt;IReadOnlyList&lt;DokumentDto&gt;&gt; SucheFreigegebenAsync(
         string bereich, CancellationToken ct = default)
     {
-        // Kontrollierter Lesezugriff: parametrisiert über EF Core, ohne Change Tracking
         return await db.FreigegebeneDokumente
             .AsNoTracking()
             .Where(d =&gt; d.BereichName == bereich)
@@ -449,12 +443,11 @@ public sealed class DokumentAbfrageService(WissensDbContext db) : IDokumentAbfra
               </div>
             </div>
 
-            <!-- Ollama / RAG -->
             <div class="code-panel" id="panel-ollama" role="tabpanel">
-              <p class="code-caption">Vereinfachtes Beispiel: Lokales Chunking mit Überlappung und Übergabe an den lokalen Ollama-Endpunkt (Embeddings <code>bge-m3</code> / Antwort <code>phi4</code>).</p>
+              <p class="code-caption">Chunking mit Überlappung vor Embedding (<code>bge-m3</code>) und Antwort (<code>phi4</code>).</p>
               <div class="code-block-wrap">
                 <div class="code-topbar">
-                  <span>LokalesRagBeispiel.cs · Architektur-Beispiel</span>
+                  <span>LokalesRagBeispiel.cs</span>
                   <button type="button" class="copy-btn" data-copy="code-ollama">Kopieren</button>
                 </div>
                 <pre><code id="code-ollama">public static IEnumerable&lt;string&gt; ChunkText(string text, int maxZeichen = 600, int overlap = 80)
@@ -470,50 +463,37 @@ public sealed class DokumentAbfrageService(WissensDbContext db) : IDokumentAbfra
     }
 }
 
-// Konzept-Ablauf in der C#-Anwendung:
-// 1) Text lokal in Chunks zerlegen (ChunkText)
-// 2) Vektoren über lokales Ollama-Modell erzeugen ("bge-m3")
-// 3) Ähnlichste Chunks per Kosinus-Ähnlichkeit + ggf. SQL-DTOs zusammenstellen
-// 4) Prompt mit strikter Anweisung ("nur aus Kontext antworten") an "phi4" senden</code></pre>
+// 1) Chunks erzeugen -> 2) Vektoren (bge-m3) -> 3) Top-Treffer + SQL-DTOs -> 4) phi4</code></pre>
               </div>
             </div>
 
-            <!-- Frontend JS Adapter -->
             <div class="code-panel" id="panel-frontend" role="tabpanel">
-              <p class="code-caption">Echter Ausschnitt des Musters dieser Seite: Der Assistent ruft eine austauschbare Adapter-Schnittstelle auf.</p>
+              <p class="code-caption">Austauschbare Adapter-Schnittstelle dieser Seite.</p>
               <div class="code-block-wrap">
                 <div class="code-topbar">
                   <span>app.js · Adapter-Muster</span>
                   <button type="button" class="copy-btn" data-copy="code-frontend">Kopieren</button>
                 </div>
-                <pre><code id="code-frontend">// Austauschbare Schnittstelle: Heute lokales JSON-Retrieval (sicher &amp; statisch),
-// später ohne UI-Umbau ersetzbar durch einen serverseitigen LLM-Proxy.
-const AssistantAdapter = {
+                <pre><code id="code-frontend">const AssistantAdapter = {
   async query(userText, knowledgeBase) {
     return localRetrieve(userText, knowledgeBase);
   }
-
-  /* Spätere Erweiterung (nur mit sicherem Backend/Proxy, NIE Key im Client):
+  /* Später ersetzbar durch sicheren Backend-Proxy (nie API-Key im Client):
   async query(userText) {
-    const res = await fetch("https://mein-sicherer-proxy.example/ask", {
+    const res = await fetch("https://mein-proxy.example/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: userText })
     });
     return res.json();
-  }
-  */
+  } */
 };</code></pre>
               </div>
             </div>
           </div>
 
           <div class="callout-warn">
-            <strong>Prototyp vs. Produktivbetrieb (bewusste Einordnung):</strong>
-            Ein lokaler Prototyp beweist die Grundmechanik (Chunking, Vektorsuche, kontrollierte SQL-Schnittstelle).
-            Für den produktiven Einsatz in Unternehmen oder Behörden gehören zwingend weitere Bausteine dazu:
-            rollenbasierte Berechtigungen (RBAC), Audit-Logging, systematische Antwort-Evaluation (Halluzinations-Tests),
-            Datenschutz-Prüfung, Backup-/Monitoring-Konzepte und eine saubere Trennung zwischen Test- und Produktivsystem.
+            <strong>Prototyp vs. Produktivbetrieb:</strong> Für den echten Einsatz gehören zusätzlich RBAC-Rechte, Audit-Logging, Halluzinations-Tests, Datenschutz-Prüfung und Monitoring dazu.
           </div>
         </section>
 
@@ -521,16 +501,14 @@ const AssistantAdapter = {
         <section id="view-kompetenzen" class="view" aria-labelledby="skills-heading">
           <div class="view-header">
             <span class="eyebrow">Stand heute</span>
-            <h1 id="skills-heading">Kompetenzen – ehrlich eingeordnet</h1>
-            <p>
-              Statt erfundener Prozentbalken nutze ich klare Stufen, die meinem tatsächlichen Stand im Rahmen der Umschulung entsprechen.
-            </p>
+            <h1 id="skills-heading">Kompetenzen</h1>
+            <p>Klare Einordnung meines aktuellen Ausbildungsstands – ohne künstliche Prozentbalken.</p>
           </div>
 
           <div class="legend-row">
-            <span><span class="level-badge level-solid">Grundlagen sicher</span> im Unterricht &amp; Übungen gefestigt</span>
-            <span><span class="level-badge level-practice">In Lernprojekten angewandt</span> praktisch erprobt</span>
-            <span><span class="level-badge level-growing">Im gezielten Aufbau</span> nächste Vertiefung</span>
+            <span><span class="level-badge level-solid">Grundlagen sicher</span> gefestigt</span>
+            <span><span class="level-badge level-practice">In Lernprojekten</span> praktisch erprobt</span>
+            <span><span class="level-badge level-growing">Im Aufbau</span> nächste Vertiefung</span>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Kompetenzen filtern">
@@ -544,80 +522,72 @@ const AssistantAdapter = {
 
           <div class="skills-grid">
             <div class="skill-card" data-category="backend">
-              <div class="skill-card-head">
-                <h3>Backend &amp; OOP</h3>
-              </div>
+              <h3>Backend &amp; OOP</h3>
               <ul class="skill-list">
                 <li>
-                  <div><strong>C# / .NET</strong><span class="skill-item-desc">Klassen, Interfaces, Strukturierung, Grundlagen Fehlerbehandlung</span></div>
+                  <div><strong>C# / .NET</strong><span class="skill-item-desc">Klassen, Interfaces, Fehlerbehandlung</span></div>
                   <span class="level-badge level-practice">In Lernprojekten</span>
                 </li>
                 <li>
-                  <div><strong>Entity Framework Core &amp; LINQ</strong><span class="skill-item-desc">Objektrelationale Abbildung &amp; Leseabfragen</span></div>
+                  <div><strong>EF Core &amp; LINQ</strong><span class="skill-item-desc">ORM &amp; strukturierte Leseabfragen</span></div>
                   <span class="level-badge level-practice">In Lernprojekten</span>
                 </li>
                 <li>
-                  <div><strong>Java &amp; Python</strong><span class="skill-item-desc">Java-Grundlagen aus der Ausbildung; Python als nächster Ausbauschritt</span></div>
+                  <div><strong>Java &amp; Python</strong><span class="skill-item-desc">Java-Grundlagen; Python als nächster Schritt</span></div>
                   <span class="level-badge level-growing">Im Aufbau</span>
                 </li>
               </ul>
             </div>
 
             <div class="skill-card" data-category="data">
-              <div class="skill-card-head">
-                <h3>Relationale Datenbanken &amp; SQL</h3>
-              </div>
+              <h3>Datenbanken &amp; SQL</h3>
               <ul class="skill-list">
                 <li>
-                  <div><strong>SQL-Abfragen &amp; Joins</strong><span class="skill-item-desc">SELECT, GROUP BY, INNER/LEFT JOIN, Subselects</span></div>
+                  <div><strong>SQL &amp; Joins</strong><span class="skill-item-desc">GROUP BY, INNER/LEFT JOIN, Subselects</span></div>
                   <span class="level-badge level-solid">Grundlagen sicher</span>
                 </li>
                 <li>
-                  <div><strong>Datenmodellierung</strong><span class="skill-item-desc">Tabellendesign, Schlüsselbeziehungen, Normalisierung</span></div>
+                  <div><strong>Datenmodellierung</strong><span class="skill-item-desc">Schlüssel, Normalisierung, Relationen</span></div>
                   <span class="level-badge level-solid">Grundlagen sicher</span>
                 </li>
                 <li>
-                  <div><strong>Views &amp; Stored Procedures</strong><span class="skill-item-desc">Kapselung wiederkehrender Logik &amp; Lesesichten</span></div>
+                  <div><strong>Views &amp; Procedures</strong><span class="skill-item-desc">Lesesichten &amp; gekapselte Logik</span></div>
                   <span class="level-badge level-practice">In Lernprojekten</span>
                 </li>
               </ul>
             </div>
 
             <div class="skill-card" data-category="frontend">
-              <div class="skill-card-head">
-                <h3>Frontend &amp; Web</h3>
-              </div>
+              <h3>Frontend &amp; Web</h3>
               <ul class="skill-list">
                 <li>
-                  <div><strong>HTML5 &amp; CSS3</strong><span class="skill-item-desc">Semantik, Flexbox/Grid, responsives Layout ohne Framework-Ballast</span></div>
+                  <div><strong>HTML5 &amp; CSS3</strong><span class="skill-item-desc">Semantik, Grid/Flexbox, responsiv</span></div>
                   <span class="level-badge level-solid">Grundlagen sicher</span>
                 </li>
                 <li>
-                  <div><strong>JavaScript (ES6+) &amp; JSON</strong><span class="skill-item-desc">DOM-Interaktion, Tabs/Filter, lokale Suche über JSON</span></div>
+                  <div><strong>JavaScript &amp; JSON</strong><span class="skill-item-desc">DOM, Filter, lokale Suche</span></div>
                   <span class="level-badge level-practice">In Lernprojekten</span>
                 </li>
                 <li>
-                  <div><strong>Barrierearme &amp; ruhige UI</strong><span class="skill-item-desc">Klare Nutzerführung, Tastaturfokus, Hell/Dunkel-Modus</span></div>
+                  <div><strong>Barrierearme UI</strong><span class="skill-item-desc">Tastaturfokus, Hell/Dunkel-Modus</span></div>
                   <span class="level-badge level-practice">In Lernprojekten</span>
                 </li>
               </ul>
             </div>
 
             <div class="skill-card" data-category="ai">
-              <div class="skill-card-head">
-                <h3>Lokale KI &amp; Datenaufbereitung</h3>
-              </div>
+              <h3>Lokale KI &amp; RAG</h3>
               <ul class="skill-list">
                 <li>
-                  <div><strong>Ollama (lokaler Betrieb)</strong><span class="skill-item-desc">Tests mit <code>bge-m3</code> (Embeddings) und <code>phi4</code></span></div>
+                  <div><strong>Ollama (lokal)</strong><span class="skill-item-desc"><code>bge-m3</code> Embeddings &amp; <code>phi4</code></span></div>
                   <span class="level-badge level-practice">In Lernprojekten</span>
                 </li>
                 <li>
-                  <div><strong>RAG-Konzepte &amp; Chunking</strong><span class="skill-item-desc">Textzerlegung, Ähnlichkeitssuche, Kontextbindung im Prompt</span></div>
+                  <div><strong>Chunking &amp; Suche</strong><span class="skill-item-desc">Kontextbindung ohne Cloud-Abfluss</span></div>
                   <span class="level-badge level-practice">In Lernprojekten</span>
                 </li>
                 <li>
-                  <div><strong>Evaluation &amp; Governance</strong><span class="skill-item-desc">Messbare Qualität, RBAC, DSGVO-konformer Betrieb</span></div>
+                  <div><strong>Evaluation &amp; Governance</strong><span class="skill-item-desc">Qualitätstests, RBAC, DSGVO</span></div>
                   <span class="level-badge level-growing">Im Aufbau</span>
                 </li>
               </ul>
@@ -626,32 +596,28 @@ const AssistantAdapter = {
 
           <div class="cert-strip" data-category="system">
             <div class="card skill-card" data-category="system">
-              <h3>Arbeitsplatz &amp; Enterprise-Umfeld (Windows-Fokus)</h3>
-              <ul class="skill-list" style="margin-top:10px;">
+              <h3>Windows-Umfeld &amp; Sprachen</h3>
+              <ul class="skill-list">
                 <li>
-                  <div><strong>Windows Client &amp; Server-Grundlagen</strong><span class="skill-item-desc">Active Directory (AD), Gruppenrichtlinien (GPO), Firewall-Basics</span></div>
+                  <div><strong>Windows &amp; AD / GPO</strong><span class="skill-item-desc">Client/Server-Basics, Firewall-Grundlagen</span></div>
                   <span class="level-badge level-solid">Grundlagen sicher</span>
                 </li>
                 <li>
-                  <div><strong>Werkzeuge &amp; Zusammenarbeit</strong><span class="skill-item-desc">Visual Studio, Git / GitHub, GitHub Pages, MS Office</span></div>
+                  <div><strong>Tools</strong><span class="skill-item-desc">Visual Studio, Git / GitHub, MS Office</span></div>
                   <span class="level-badge level-solid">Grundlagen sicher</span>
                 </li>
                 <li>
-                  <div><strong>Sprachen</strong><span class="skill-item-desc">Deutsch, Türkisch, Spanisch &amp; Englisch (Wort &amp; Schrift)</span></div>
+                  <div><strong>Sprachen</strong><span class="skill-item-desc">Deutsch, Türkisch &amp; Englisch (Wort &amp; Schrift)</span></div>
                   <span class="level-badge level-solid">Sicher</span>
                 </li>
               </ul>
             </div>
 
             <div class="card skill-card" data-category="system">
-              <span class="preview-tag" style="margin-bottom:8px; display:inline-block;">Zertifikat &amp; Betrieb</span>
+              <span class="preview-tag" style="margin-bottom:8px; display:inline-block;">Zertifikat</span>
               <h3 style="margin:0;">LPIC-1 (Linux Professional Institute)</h3>
-              <p class="cert-meta">
-                Bestanden im <strong>Juni 2026</strong>. Nachweis auf Anfrage in den Bewerbungsunterlagen.
-              </p>
-              <p class="cert-meta" style="margin-top:10px;">
-                Ergänzend bringe ich Grundlagen in <strong>Linux/Bash</strong> und <strong>Docker</strong> mit – bewusst als kompaktes Betriebsfundament, damit ich nachvollziehen kann, wie Anwendungen und Container stabil im Backend laufen.
-              </p>
+              <p class="cert-meta">Bestanden im <strong>Juni 2026</strong>. Nachweis direkt in den Bewerbungsunterlagen.</p>
+              <p class="cert-meta" style="margin-top:8px;">Kompakte Basis in <strong>Linux/Bash</strong> &amp; <strong>Docker</strong> – hilfreich für den Backend-Betrieb.</p>
             </div>
           </div>
         </section>
@@ -659,103 +625,86 @@ const AssistantAdapter = {
         <!-- ================= VIEW 4: KARRIERE-KOMPASS ================= -->
         <section id="view-kompass" class="view" aria-labelledby="compass-heading">
           <div class="view-header">
-            <span class="eyebrow">Realistischer Entwicklungsplan</span>
-            <h1 id="compass-heading">Karriere-Kompass: Vom Fundament zum AI &amp; Data Architect</h1>
-            <p>
-              Ich überschätze meinen aktuellen Stand nicht – aber ich weiß genau, welche Bausteine zwischen meiner Umschulung und einer späteren Rolle als AI &amp; Data Architect liegen.
-            </p>
+            <span class="eyebrow">Entwicklungsplan</span>
+            <h1 id="compass-heading">Karriere-Kompass</h1>
+            <p>Realistischer 5-Stufen-Weg – von der Umschulung bis zum langfristigen Ziel <strong>AI &amp; Data Architect</strong>.</p>
           </div>
 
           <div class="card compass-overview">
-            <svg class="compass-svg" viewBox="0 0 820 120" role="img" aria-label="Fünfstufiger Karriere-Kompass">
-              <line x1="80" y1="48" x2="740" y2="48" stroke="var(--border-strong)" stroke-width="4" stroke-linecap="round"></line>
-              <line x1="80" y1="48" x2="210" y2="48" stroke="var(--success)" stroke-width="4" stroke-linecap="round"></line>
+            <svg class="compass-svg" viewBox="0 0 820 116" role="img" aria-label="Fünfstufiger Karriere-Kompass">
+              <line x1="80" y1="46" x2="740" y2="46" stroke="var(--border-strong)" stroke-width="4" stroke-linecap="round"></line>
+              <line x1="80" y1="46" x2="210" y2="46" stroke="var(--success)" stroke-width="4" stroke-linecap="round"></line>
 
-              <circle cx="80" cy="48" r="14" fill="var(--success)"></circle>
-              <text x="80" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
-              <text x="80" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Fundament</text>
-              <text x="80" y="99" text-anchor="middle" font-size="10.5" fill="var(--success)">Aktiv (02/2026)</text>
+              <circle cx="80" cy="46" r="14" fill="var(--success)"></circle>
+              <text x="80" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+              <text x="80" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Fundament</text>
+              <text x="80" y="96" text-anchor="middle" font-size="10.5" fill="var(--success)">Aktiv (02/2026)</text>
 
-              <circle cx="245" cy="48" r="14" fill="var(--accent)"></circle>
-              <text x="245" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
-              <text x="245" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Software Eng.</text>
-              <text x="245" y="99" text-anchor="middle" font-size="10.5" fill="var(--accent)">Praktikum 2027</text>
+              <circle cx="245" cy="46" r="14" fill="var(--accent)"></circle>
+              <text x="245" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+              <text x="245" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Software Eng.</text>
+              <text x="245" y="96" text-anchor="middle" font-size="10.5" fill="var(--accent)">Praktikum 2027</text>
 
-              <circle cx="410" cy="48" r="13" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2.5"></circle>
-              <text x="410" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">3</text>
-              <text x="410" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">DevOps &amp; Cloud</text>
-              <text x="410" y="99" text-anchor="middle" font-size="10.5" fill="var(--text-soft)">Geplant</text>
+              <circle cx="410" cy="46" r="13" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2.5"></circle>
+              <text x="410" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">3</text>
+              <text x="410" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">DevOps &amp; Cloud</text>
+              <text x="410" y="96" text-anchor="middle" font-size="10.5" fill="var(--text-soft)">Geplant</text>
 
-              <circle cx="575" cy="48" r="13" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2.5"></circle>
-              <text x="575" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">4</text>
-              <text x="575" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Data Engineering</text>
-              <text x="575" y="99" text-anchor="middle" font-size="10.5" fill="var(--text-soft)">Geplant</text>
+              <circle cx="575" cy="46" r="13" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2.5"></circle>
+              <text x="575" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">4</text>
+              <text x="575" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Data Engineering</text>
+              <text x="575" y="96" text-anchor="middle" font-size="10.5" fill="var(--text-soft)">Geplant</text>
 
-              <circle cx="740" cy="48" r="14" fill="var(--primary)"></circle>
-              <text x="740" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg-surface)">5</text>
-              <text x="740" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">AI &amp; Data Architect</text>
-              <text x="740" y="99" text-anchor="middle" font-size="10.5" fill="var(--text-soft)">Langfristiges Ziel</text>
+              <circle cx="740" cy="46" r="14" fill="var(--primary)"></circle>
+              <text x="740" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg-surface)">5</text>
+              <text x="740" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">AI &amp; Data Architect</text>
+              <text x="740" y="96" text-anchor="middle" font-size="10.5" fill="var(--text-soft)">Langfristiges Ziel</text>
             </svg>
           </div>
 
           <div class="roadmap-list">
             <div class="stage-card current">
-              <div>
-                <div class="stage-num">Stufe 1</div>
-                <span class="level-badge level-solid">Aktiv</span>
-              </div>
+              <div><div class="stage-num">Stufe 1</div><span class="level-badge level-solid">Aktiv</span></div>
               <div class="stage-body">
                 <h3>Fundament &amp; Umschulung (seit 02/2026)</h3>
-                <p>Verkürzte Umschulung zum Fachinformatiker für Anwendungsentwicklung bei der IT Akademie Dr. Heuer in Bochum.</p>
-                <div class="stage-meta"><strong>Schwerpunkte:</strong> C#/.NET, OOP, EF Core, SQL, HTML/CSS/JS, Git/GitHub, Windows/AD/GPO, LPIC-1 (06/2026), erste lokale LLM-/RAG-Tests mit Ollama.</div>
+                <p>FIAE-Umschulung bei der IT Akademie Dr. Heuer in Bochum.</p>
+                <div class="stage-meta"><strong>Fokus:</strong> C#/.NET, EF Core, SQL, Web, Git, Windows/AD, LPIC-1, lokale Ollama/RAG-Tests.</div>
               </div>
             </div>
 
             <div class="stage-card next">
-              <div>
-                <div class="stage-num">Stufe 2</div>
-                <span class="level-badge level-practice">Nächster Schritt</span>
-              </div>
+              <div><div class="stage-num">Stufe 2</div><span class="level-badge level-practice">Nächster Schritt</span></div>
               <div class="stage-body">
                 <h3>Praktikum &amp; Software Engineering (05/2027 – 10/2027)</h3>
-                <p>Einsatz in realen Projekten: sauberen Code im Team entwickeln, Schnittstellen betreuen und nachvollziehbare Architekturmuster lernen.</p>
-                <div class="stage-meta"><strong>Nächster Lernbedarf:</strong> Clean Code, REST-APIs, Unit-Tests, Code-Reviews, agiles Arbeiten sowie Vertiefung in Python.</div>
+                <p>Praxiserfahrung im Team: reale Anwendungen, Schnittstellen und Codequalität.</p>
+                <div class="stage-meta"><strong>Lernbedarf:</strong> Clean Code, REST-APIs, Unit-Tests, Code-Reviews, Python.</div>
               </div>
             </div>
 
             <div class="stage-card">
-              <div>
-                <div class="stage-num">Stufe 3</div>
-                <span class="level-badge level-growing">Geplant</span>
-              </div>
+              <div><div class="stage-num">Stufe 3</div><span class="level-badge level-growing">Geplant</span></div>
               <div class="stage-body">
-                <h3>DevOps &amp; souveräne Cloud</h3>
-                <p>Anwendungen nicht nur schreiben, sondern reproduzierbar, sicher und automatisiert ausliefern und betreiben können.</p>
-                <div class="stage-meta"><strong>Geplante Bausteine:</strong> Docker-Vertiefung, CI/CD-Pipelines, Infrastructure as Code, Monitoring, Cloud-Plattformen &amp; IT-Sicherheit.</div>
+                <h3>DevOps &amp; Cloud</h3>
+                <p>Reproduzierbare Deployments und stabiler, sicherer Betrieb.</p>
+                <div class="stage-meta"><strong>Bausteine:</strong> Docker, CI/CD, IaC, Monitoring, Cloud &amp; IT-Sicherheit.</div>
               </div>
             </div>
 
             <div class="stage-card">
-              <div>
-                <div class="stage-num">Stufe 4</div>
-                <span class="level-badge level-growing">Geplant</span>
-              </div>
+              <div><div class="stage-num">Stufe 4</div><span class="level-badge level-growing">Geplant</span></div>
               <div class="stage-body">
                 <h3>Data Engineering</h3>
-                <p>Verlässliche Datenflüsse aufbauen, damit Anwendungen, Auswertungen und KI-Systeme auf sauberen, geprüften Daten basieren.</p>
-                <div class="stage-meta"><strong>Geplante Bausteine:</strong> ETL-/ELT-Pipelines, Datenqualität &amp; Tests, Data Warehousing / Lakehouse, Data Governance und Skalierung.</div>
+                <p>Verlässliche Datenflüsse als Grundlage für Auswertungen und KI.</p>
+                <div class="stage-meta"><strong>Bausteine:</strong> ETL/ELT-Pipelines, Datenqualität, Warehousing, Governance.</div>
               </div>
             </div>
 
             <div class="stage-card goal">
-              <div>
-                <div class="stage-num">Stufe 5</div>
-                <span class="level-badge" style="background:var(--primary); color:var(--bg-surface);">Langfristiges Ziel</span>
-              </div>
+              <div><div class="stage-num">Stufe 5</div><span class="level-badge" style="background:var(--primary); color:var(--bg-surface);">Zielbild</span></div>
               <div class="stage-body">
                 <h3>AI &amp; Data Architect</h3>
-                <p>Nach mehrjähriger Praxiserfahrung: Planung und Verantwortung sicherer, DSGVO-konformer End-to-End-Daten- und KI-Plattformen.</p>
-                <div class="stage-meta"><strong>Zielbild:</strong> Schnittstelle zwischen Fachbereich, Software, Datenschutz und Betrieb – KI als kontrollierbares, verlässliches Werkzeug.</div>
+                <p>Langfristig: Planung sicherer, DSGVO-konformer Daten- und KI-Plattformen.</p>
+                <div class="stage-meta"><strong>Rolle:</strong> Brücke zwischen Fachbereich, Software, Datenschutz und Betrieb.</div>
               </div>
             </div>
           </div>
@@ -764,83 +713,75 @@ const AssistantAdapter = {
         <!-- ================= VIEW 5: WERDEGANG ================= -->
         <section id="view-werdegang" class="view" aria-labelledby="career-heading">
           <div class="view-header">
-            <span class="eyebrow">Profil &amp; Stationen</span>
-            <h1 id="career-heading">Werdegang &amp; übertragbare Praxiserfahrung</h1>
-            <p>
-              Knappe Übersicht der wichtigsten Stationen – mit Blick darauf, was neun Jahre Industrie- und Anlagenverantwortung für die IT-Praxis bedeuten.
-            </p>
+            <span class="eyebrow">Stationen</span>
+            <h1 id="career-heading">Werdegang</h1>
+            <p>Vom Anlagenbetrieb in die Anwendungsentwicklung – strukturiert und praxisorientiert.</p>
           </div>
 
           <div class="timeline">
             <div class="timeline-item active-item">
               <div class="timeline-date">02/2026 – heute</div>
               <h3>Umschulung: Fachinformatiker für Anwendungsentwicklung</h3>
-              <div class="timeline-org">IT Akademie Dr. Heuer, Bochum (verkürzte Umschulung)</div>
-              <p>Schwerpunkte: C#/.NET, OOP, Entity Framework Core, SQL &amp; relationale Datenbanken, Web-Grundlagen (HTML/CSS/JS), Git/GitHub, Windows/AD sowie eigene Lernprojekte rund um lokale LLMs (Ollama/RAG). Vorkurs absolviert von 11/2025 bis 02/2026.</p>
+              <div class="timeline-org">IT Akademie Dr. Heuer, Bochum (Vorkurs 11/2025 – 02/2026)</div>
+              <p>C#/.NET, OOP, EF Core, SQL, Web-Grundlagen, Git, Windows/AD sowie lokale RAG-Tests.</p>
             </div>
 
             <div class="timeline-item">
               <div class="timeline-date">06/2026</div>
               <h3>LPIC-1 Zertifizierung</h3>
               <div class="timeline-org">Linux Professional Institute</div>
-              <p>Offizieller Nachweis über fundierte Linux-System- und Betriebsgrundlagen ergänzend zum Anwendungsentwicklungs-Fokus.</p>
+              <p>Geprüfte Linux-Grundlagen ergänzend zum Anwendungsentwicklungs-Fokus.</p>
             </div>
 
             <div class="timeline-item">
               <div class="timeline-date">07/2016 – 05/2025</div>
-              <h3>Maschinen- und Anlagenführer (Festeinstellung)</h3>
+              <h3>Maschinen- und Anlagenführer</h3>
               <div class="timeline-org">Thyssenkrupp Federn und Stabilisatoren GmbH</div>
-              <p>Verantwortung für den reibungslosen Ablauf komplexer Anlagen, systematische Störungsanalyse sowie Bedienung, Wartung und Instandsetzungserfahrung an Kuka-Robotern.</p>
+              <p>Anlagensteuerung, Störungsanalyse sowie Bedienung und Wartung von Kuka-Robotern.</p>
             </div>
 
             <div class="timeline-item">
               <div class="timeline-date">04/2015 – 07/2016</div>
-              <h3>Produktionsmitarbeiter (Festeinstellung)</h3>
+              <h3>Produktionsmitarbeiter</h3>
               <div class="timeline-org">Licatec</div>
-              <p>Zuverlässige Teamarbeit und sorgfältige Umsetzung standardisierter Produktionsabläufe.</p>
+              <p>Teamarbeit und sorgfältige Umsetzung standardisierter Abläufe.</p>
             </div>
 
             <div class="timeline-item">
               <div class="timeline-date">2008 – 2011</div>
               <h3>Fachhochschulreife (Höhere Handelsschule)</h3>
-              <div class="timeline-org">Kaufmannsschule II, Hagen-Hohenlimburg · Schwerpunkt Betriebswirtschaft</div>
-              <p>Schulischer Teil der Fachhochschulreife (Durchschnittsnote 2,6) sowie kaufmännisches Grundverständnis für betriebliche Prozesse.</p>
+              <div class="timeline-org">Kaufmannsschule II, Hagen-Hohenlimburg · BWL (Note 2,6)</div>
+              <p>Schulischer Teil der FHR und kaufmännisches Grundverständnis.</p>
             </div>
-          </div>
-
-          <div class="section-subhead">
-            <h2>Was ich aus der Praxis mit in die IT bringe</h2>
           </div>
 
           <div class="transfer-grid">
             <div class="transfer-card">
-              <strong>Störungsanalyse -&gt; Debugging</strong>
-              <p>Ursachen ruhig Schritt für Schritt eingrenzen statt hektisch Symptome zu überdecken – egal ob an einer Produktionsanlage oder im Quellcode.</p>
+              <strong>Störungsanalyse → Debugging</strong>
+              <p>Ursachen ruhig Schritt für Schritt eingrenzen statt Symptome zu überdecken.</p>
             </div>
             <div class="transfer-card">
-              <strong>Anlagenprozess -&gt; Datenfluss</strong>
-              <p>Verständnis dafür, wie einzelne Teilschritte ineinandergreifen und warum saubere Übergabestellen (Schnittstellen) über Stabilität entscheiden.</p>
+              <strong>Anlagenprozess → Datenfluss</strong>
+              <p>Blick für saubere Übergabestellen, die über Stabilität entscheiden.</p>
             </div>
             <div class="transfer-card">
-              <strong>Teamarbeit &amp; Zuverlässigkeit</strong>
-              <p>Neun Jahre eingespielte Schicht- und Teamverantwortung: klare Kommunikation, Sorgfalt und Verlässlichkeit bei Absprachen.</p>
+              <strong>Team &amp; Zuverlässigkeit</strong>
+              <p>Neun Jahre Schichtverantwortung, klare Absprachen und Sorgfalt.</p>
             </div>
           </div>
         </section>
 
-        <!-- ================= VIEW 6: KONTAKT & ARCHITEKTUR ================= -->
+        <!-- ================= VIEW 6: KONTAKT & TRANSPARENZ ================= -->
         <section id="view-kontakt" class="view" aria-labelledby="contact-heading">
           <div class="view-header">
-            <span class="eyebrow">Kontakt &amp; Transparenz</span>
-            <h1 id="contact-heading">Kontakt &amp; Architekturentscheidung dieser Seite</h1>
-            <p>
-              Direkt erreichbar für Rückfragen zum 6-monatigen Pflichtpraktikum – plus eine transparente Erklärung, wie diese Webseite bewusst umgesetzt wurde.
-            </p>
+            <span class="eyebrow">Kontakt</span>
+            <h1 id="contact-heading">Kontakt &amp; Architektur</h1>
+            <p>Erreichbarkeit für das Pflichtpraktikum und knappe Erklärung der Seiten-Architektur.</p>
           </div>
 
           <div class="contact-grid">
             <div class="card">
-              <h2 style="font-size:17px; margin-bottom:10px;">Kontaktdaten</h2>
+              <h2 style="font-size:16.5px; margin-bottom:8px;">Kontaktdaten</h2>
               <div class="contact-row">
                 <span class="contact-label">Name</span>
                 <span class="contact-val">Burak Özdamar</span>
@@ -850,49 +791,43 @@ const AssistantAdapter = {
                 <span class="contact-val">Ennepetal / NRW</span>
               </div>
               <div class="contact-row">
-                <span class="contact-label">Praktikumszeitraum</span>
-                <span class="contact-val">05.05.2027 – 31.10.2027 (6 Monate)</span>
+                <span class="contact-label">Praktikum</span>
+                <span class="contact-val">05.05.2027 – 31.10.2027</span>
               </div>
               <div class="contact-row">
                 <span class="contact-label">E-Mail</span>
-                <span class="contact-val">
-                  <a href="mailto:Burak-Oezdamar@hotmail.com">Burak-Oezdamar@hotmail.com</a>
-                </span>
+                <span class="contact-val"><a href="mailto:Burak-Oezdamar@hotmail.com">Burak-Oezdamar@hotmail.com</a></span>
               </div>
               <div class="contact-row">
                 <span class="contact-label">GitHub</span>
-                <span class="contact-val">
-                  <a href="https://github.com/BxOezdamar" target="_blank" rel="noopener noreferrer">github.com/BxOezdamar</a>
-                </span>
+                <span class="contact-val"><a href="https://github.com/BxOezdamar" target="_blank" rel="noopener noreferrer">github.com/BxOezdamar</a></span>
               </div>
 
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
                 <button type="button" class="btn-secondary" id="copyEmailBtn">E-Mail kopieren</button>
                 <a class="btn-secondary" href="mailto:Burak-Oezdamar@hotmail.com?subject=Praktikum%20Anwendungsentwicklung%2005%2F2027">E-Mail schreiben</a>
               </div>
 
-              <p style="font-size:12.5px; color:var(--text-soft); margin:14px 0 0;">
-                Hinweis zum Datenschutz: Telefonnummer, Wohnanschrift, Anschreiben, Lebenslauf und Zeugnisse (inkl. LPIC-1-Nachweis) werden nicht öffentlich im Repository abgelegt, sondern direkt im Rahmen der Bewerbung übermittelt.
+              <p style="font-size:12px; color:var(--text-soft); margin:12px 0 0;">
+                Telefonnummer, Anschrift und Zeugnisse stehen aus Datenschutzgründen nur direkt in den Bewerbungsunterlagen.
               </p>
             </div>
 
             <div class="card">
-              <h2 style="font-size:17px; margin-bottom:6px;">Warum diese Seite genau so gebaut ist</h2>
-              <p style="font-size:13.8px; color:var(--text-muted); margin:0 0 8px;">
-                GitHub Pages stellt ausschließlich statische Dateien bereit – eine bewusste Rahmenbedingung, die ich architektonisch sauber berücksichtigt habe:
-              </p>
+              <h2 style="font-size:16.5px; margin-bottom:6px;">Seiten-Architektur</h2>
               <ul class="arch-decision-list">
-                <li><strong>Keine API-Keys im Frontend:</strong> Ein Client-seitiger Schlüssel für ein Cloud-LLM wäre in Sekunden auslesbar und ein Sicherheitsrisiko.</li>
-                <li><strong>Statisches Mini-Retrieval (<code>wissen.json</code>):</strong> Der Assistent antwortet schnell, faktengetreu und lokal im Browser – ohne Halluzinations- oder Ausfallrisiko.</li>
-                <li><strong>DSGVO- &amp; Firewall-freundlich:</strong> Keine Cookies, keine Tracker, keine externen Font- oder Script-CDNs.</li>
-                <li><strong>Sauber erweiterbar:</strong> Über <code>AssistantAdapter</code> in <code>app.js</code> ließe sich später ein sicherer Server-Proxy ergänzen, ohne die Oberfläche umzubauen.</li>
+                <li><strong>Statisches Hosting:</strong> GitHub Pages (HTTPS) – kein Backend nötig.</li>
+                <li><strong>Keine API-Keys im Client:</strong> Schlüssel im Browser wären direkt auslesbar.</li>
+                <li><strong>Lokales Retrieval:</strong> Antworten stammen direkt aus <code>wissen.json</code>.</li>
+                <li><strong>Datenschutzfreundlich:</strong> Keine Cookies, keine Tracker, keine Font-CDNs.</li>
+                <li><strong>Erweiterbar:</strong> Über <code>AssistantAdapter</code> später an einen Server-Proxy anbindbar.</li>
               </ul>
             </div>
           </div>
 
-          <div class="card" style="padding:14px 20px;">
-            <p style="margin:0; font-size:12.8px; color:var(--text-soft);">
-              <strong>Impressum / Hinweis:</strong> Private, nicht-kommerzielle Bewerbungs- und Projekt-Visitenkarte von Burak Özdamar (Ennepetal, Deutschland). Quellcode: <a href="https://github.com/BxOezdamar/BxOezdamar.github.io" target="_blank" rel="noopener noreferrer">BxOezdamar/BxOezdamar.github.io</a>.
+          <div class="card" style="padding:12px 18px;">
+            <p style="margin:0; font-size:12.4px; color:var(--text-soft);">
+              Private Bewerbungs-Visitenkarte von Burak Özdamar (Ennepetal). Quellcode: <a href="https://github.com/BxOezdamar/BxOezdamar.github.io" target="_blank" rel="noopener noreferrer">BxOezdamar/BxOezdamar.github.io</a>.
             </p>
           </div>
         </section>
@@ -901,6 +836,6 @@ const AssistantAdapter = {
     </main>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
