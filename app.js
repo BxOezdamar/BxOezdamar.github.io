@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Burak Özdamar – Portfolio Logik (v2, ohne externe Abhängigkeiten)
+   Burak Özdamar – Portfolio Logik (v4, ohne externe Abhängigkeiten)
    - Seitenleisten-Navigation + URL-Hash-Routing
    - Interaktives Architektur-Diagramm & Code-Tabs
    - Profilfoto-Fallback auf BÖ-Monogramm
@@ -1061,44 +1061,6 @@
     }
   }
 
-  function buildPreviewElement(result) {
-    if (!result.previewType) return null;
-    const wrap = document.createElement("div");
-    wrap.className = "msg-preview reveal-item reveal-delay-2";
-
-    if (result.previewType === "skill_pills" && Array.isArray(result.pills)) {
-      const row = document.createElement("div");
-      row.className = "pill-row";
-      result.pills.forEach((p, idx) => {
-        const span = document.createElement("span");
-        span.className = idx < 2 ? "pill accent" : "pill";
-        span.textContent = p;
-        row.appendChild(span);
-      });
-      wrap.appendChild(row);
-      return wrap;
-    }
-
-    const map = {
-      rag_flow: "Ablauf: Dokument → Chunks → bge-m3 Embeddings → Treffer + ggf. SQL-DTOs → phi4",
-      sql_stats: "Prinzip: Frontend → C#/.NET (EF Core / Parameter) → Read-Only SQL-View",
-      certificate: "LPIC-1 · Linux Professional Institute · Juni 2026",
-      roadmap_mini: "1. Fundament → 2. Praktikum → 3. DevOps/Cloud → 4. Data Eng. → 5. AI & Data Architect",
-      experience_mini: "Dr. Heuer (seit 02/2026) · Thyssenkrupp (2016–2025) · Licatec (2015–2016) · FHR (2011)",
-      contact_card: "05.05.2027 – 31.10.2027 · Ennepetal / NRW · Burak-Oezdamar@hotmail.com",
-      transparency: "Ohne API-Key im Client, ohne Cookies/Tracker · bereit für Server-Proxy."
-    };
-    if (map[result.previewType]) {
-      const line = document.createElement("div");
-      line.style.fontSize = "12.4px";
-      line.style.color = "var(--text-muted)";
-      line.textContent = map[result.previewType];
-      wrap.appendChild(line);
-      return wrap;
-    }
-    return null;
-  }
-
   function scrollFeedToBottom() {
     const feed = document.getElementById("chatFeed");
     feed.scrollTo({ top: feed.scrollHeight, behavior: "smooth" });
@@ -1182,29 +1144,6 @@
     answerP.className = "reveal-item reveal-delay-1";
     answerP.textContent = result.answer;
     bubble.appendChild(answerP);
-
-    const previewEl = buildPreviewElement(result);
-    if (previewEl) bubble.appendChild(previewEl);
-
-    if (Array.isArray(result.actions) && result.actions.length > 0) {
-      const actionsRow = document.createElement("div");
-      actionsRow.className = "msg-actions reveal-item reveal-delay-3";
-      result.actions.forEach((act) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "inline-action-btn";
-        btn.textContent = act.label + " →";
-        btn.addEventListener("click", () => {
-          switchView(act.view, {
-            node: act.node,
-            subtab: act.subtab,
-            filter: act.filter
-          });
-        });
-        actionsRow.appendChild(btn);
-      });
-      bubble.appendChild(actionsRow);
-    }
 
     row.appendChild(avatar);
     row.appendChild(bubble);

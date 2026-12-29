@@ -704,8 +704,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .reveal-delay-1 { animation-delay: 0.08s; }
-.reveal-delay-2 { animation-delay: 0.2s; }
-.reveal-delay-3 { animation-delay: 0.32s; }
 
 .msg-meta {
   display: flex;
@@ -724,43 +722,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 1px 8px;
   color: var(--accent);
   font-weight: 600;
-}
-
-.msg-preview {
-  margin-top: 9px;
-  padding: 9px 12px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-.msg-actions {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.inline-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12.2px;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--bg-surface);
-  border: 1px solid var(--accent-border);
-  border-radius: 999px;
-  padding: 5px 12px;
-  cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
-}
-
-.inline-action-btn:hover {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-  transform: translateY(-1px);
 }
 
 .chat-form {
