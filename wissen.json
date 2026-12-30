@@ -52,7 +52,7 @@
         "überblick skills",
         "kenntnisse"
       ],
-      "answer": "Schwerpunkt meiner FIAE-Umschulung sind C# / .NET (OOP, Interfaces, EF Core, LINQ), SQL (Joins, Views, Stored Procedures) und Web-Grundlagen (HTML5, CSS3, JavaScript). Dazu kommen das Windows-Umfeld (Visual Studio, AD, GPO, Git/GitHub), kompakte Linux-/Docker-Grundlagen samt LPIC-1 (06/2026) sowie eigene RAG-Tests mit Ollama (bge-m3, phi4).",
+      "answer": "Schwerpunkt von Buraks FIAE-Umschulung sind C# / .NET (OOP, Interfaces, EF Core, LINQ), SQL (Joins, Views, Stored Procedures) und Web-Grundlagen (HTML5, CSS3, JavaScript). Dazu kommen das Windows-Umfeld (Visual Studio, AD, GPO, Git/GitHub), kompakte Linux-/Docker-Grundlagen samt LPIC-1 (06/2026) sowie eigene RAG-Tests mit Ollama (bge-m3, phi4).",
       "previewType": "skill_pills",
       "pills": [
         "C# / .NET & EF Core",
@@ -109,7 +109,7 @@
         "souverän",
         "prompt"
       ],
-      "answer": "Ich teste lokal betriebene Sprachmodelle über Ollama (bge-m3 für Embeddings, phi4 für Antworten). Dokumente werden lokal in Chunks zerlegt und per Ähnlichkeitssuche durchsucht – ganz ohne Cloud-Abfluss. Strukturierte Tabellendaten bleiben bewusst über SQL getrennt.",
+      "answer": "Burak testet lokal betriebene Sprachmodelle über Ollama (bge-m3 für Embeddings, phi4 für Antworten). Dokumente werden lokal in Chunks zerlegt und per Ähnlichkeitssuche durchsucht – ganz ohne Cloud-Abfluss. Strukturierte Tabellendaten bleiben bewusst über SQL getrennt.",
       "previewType": "rag_flow",
       "targetView": "architektur",
       "targetSubtab": "ollama",
@@ -157,7 +157,7 @@
         "parameter",
         "sicherheit"
       ],
-      "answer": "Mein SQL-Schwerpunkt umfasst Datenmodellierung, Joins, Subselects, Views und Stored Procedures. Im KI-Kontext gilt: Kein blinder Direktzugriff durch ein LLM – dazwischen liegt immer eine kontrollierte C#/.NET-Schicht mit Read-Only-Views und parametrisierten Abfragen.",
+      "answer": "Buraks SQL-Schwerpunkt umfasst Datenmodellierung, Joins, Subselects, Views und Stored Procedures. Im KI-Kontext gilt für ihn: Kein blinder Direktzugriff durch ein LLM – dazwischen liegt immer eine kontrollierte C#/.NET-Schicht mit Read-Only-Views und parametrisierten Abfragen.",
       "previewType": "sql_stats",
       "targetView": "architektur",
       "targetSubtab": "sql",
@@ -203,7 +203,7 @@
         "anwendungsentwicklung",
         "visual studio"
       ],
-      "answer": "Im Backend arbeite ich vor allem mit C#/.NET: saubere OOP-Strukturen, Interfaces, Entity Framework Core und LINQ. Im Praktikum möchte ich genau das bei echten APIs, Tests und Code-Reviews vertiefen.",
+      "answer": "Im Backend arbeitet Burak vor allem mit C#/.NET: saubere OOP-Strukturen, Interfaces, Entity Framework Core und LINQ. Im Praktikum möchte er genau das bei echten APIs, Tests und Code-Reviews vertiefen.",
       "previewType": "skill_pills",
       "pills": [
         "C# / .NET",
@@ -255,7 +255,7 @@
         "layout",
         "seitenleiste"
       ],
-      "answer": "Für Oberflächen nutze ich HTML5, CSS3 und JavaScript (plus Java-Grundlagen). Diese Seite selbst zeigt saubere Trennung von Struktur, Design, Logik und JSON-Daten – ohne Framework-Ballast oder Tracker.",
+      "answer": "Für Oberflächen nutzt Burak HTML5, CSS3 und JavaScript (plus Java-Grundlagen). Diese Seite selbst zeigt eine saubere Trennung von Struktur, Design, Logik und JSON-Daten – ohne Framework-Ballast oder Tracker.",
       "previewType": "skill_pills",
       "pills": [
         "HTML5",
@@ -303,7 +303,7 @@
         "git",
         "github"
       ],
-      "answer": "Ich arbeite im klassischen Windows-Unternehmensumfeld: Visual Studio, Active Directory, Gruppenrichtlinien (GPO), Firewall-Grundlagen, Git/GitHub und MS Office – praxisnah für reale Arbeitsplätze.",
+      "answer": "Burak arbeitet im klassischen Windows-Unternehmensumfeld: Visual Studio, Active Directory, Gruppenrichtlinien (GPO), Firewall-Grundlagen, Git/GitHub und MS Office – praxisnah für reale Arbeitsplätze.",
       "previewType": "skill_pills",
       "pills": [
         "Windows Client/Server",
@@ -341,7 +341,7 @@
         "betrieb",
         "shell"
       ],
-      "answer": "Fokus bleibt Anwendungsentwicklung. Ergänzend habe ich im Juni 2026 den LPIC-1 (Linux Professional Institute) bestanden und bringe kompakte Bash-/Docker-Grundlagen für den Backend-Betrieb mit.",
+      "answer": "Buraks Fokus bleibt die Anwendungsentwicklung. Ergänzend hat er im Juni 2026 den LPIC-1 (Linux Professional Institute) bestanden und bringt kompakte Bash-/Docker-Grundlagen für den Backend-Betrieb mit.",
       "previewType": "certificate",
       "targetView": "kompetenzen",
       "targetFilter": "system",
@@ -383,7 +383,7 @@
         "wohin",
         "langfristig"
       ],
-      "answer": "Realistischer 5-Stufen-Plan: 1. Fundament (Umschulung, aktiv) → 2. Praktikum & Software Engineering → 3. DevOps & Cloud → 4. Data Engineering → 5. Langfristig AI & Data Architect für sichere, DSGVO-konforme Plattformen.",
+      "answer": "Buraks realistischer 5-Stufen-Plan: 1. Fundament (Umschulung, aktiv) → 2. Praktikum & Software Engineering → 3. DevOps & Cloud → 4. Data Engineering → 5. Langfristig AI & Data Architect für sichere, DSGVO-konforme Plattformen.",
       "previewType": "roadmap_mini",
       "targetView": "kompass",
       "actions": [
@@ -417,7 +417,7 @@
         "instandhaltung",
         "praxis"
       ],
-      "answer": "Fast 9 Jahre bei Thyssenkrupp (07/2016–05/2025) als Maschinen- und Anlagenführer inkl. Störungsanalyse und Wartung von Kuka-Robotern, davor bei Licatec (2015–2016). Das prägt meine ruhige, systematische Fehlersuche.",
+      "answer": "Burak war fast 9 Jahre bei Thyssenkrupp (07/2016–05/2025) als Maschinen- und Anlagenführer inkl. Störungsanalyse und Wartung von Kuka-Robotern tätig, davor bei Licatec (2015–2016). Das prägt seine ruhige, systematische Fehlersuche.",
       "previewType": "experience_mini",
       "targetView": "werdegang",
       "actions": [
@@ -450,7 +450,7 @@
         "dr heuer bochum",
         "it akademie"
       ],
-      "answer": "Seit 02/2026 in der verkürzten FIAE-Umschulung bei der IT Akademie Dr. Heuer (Bochum; Vorkurs 11/2025–02/2026). Fachhochschulreife (Höhere Handelsschule, BWL, Note 2,6) 2011 an der Kaufmannsschule II in Hagen.",
+      "answer": "Seit 02/2026 absolviert Burak die verkürzte FIAE-Umschulung bei der IT Akademie Dr. Heuer (Bochum; Vorkurs 11/2025–02/2026). Seine Fachhochschulreife (Höhere Handelsschule, BWL, Note 2,6) erwarb er 2011 an der Kaufmannsschule II in Hagen.",
       "previewType": "experience_mini",
       "targetView": "werdegang",
       "actions": [
@@ -474,7 +474,7 @@
         "fremdsprachen",
         "sprachkenntnisse"
       ],
-      "answer": "Ich spreche Deutsch, Türkisch und Englisch in Wort und Schrift.",
+      "answer": "Burak spricht Deutsch, Türkisch und Englisch in Wort und Schrift.",
       "previewType": "skill_pills",
       "pills": [
         "Deutsch",
@@ -518,7 +518,7 @@
         "frei",
         "verfügbar"
       ],
-      "answer": "Das 6-monatige Pflichtpraktikum läuft vom 05.05.2027 bis 31.10.2027. Kontakt per E-Mail (Burak-Oezdamar@hotmail.com) oder GitHub (github.com/BxOezdamar). Telefonnummer und Unterlagen sende ich direkt in der Bewerbung.",
+      "answer": "Das 6-monatige Pflichtpraktikum läuft vom 05.05.2027 bis 31.10.2027. Burak ist per E-Mail (Burak-Oezdamar@hotmail.com) oder GitHub (github.com/BxOezdamar) erreichbar. Telefonnummer und Unterlagen sendet er direkt in der Bewerbung.",
       "previewType": "contact_card",
       "targetView": "kontakt",
       "actions": [
@@ -633,7 +633,7 @@
         "baujahr",
         "jahrgang"
       ],
-      "answer": "Ich bin [DEIN ALTER] Jahre alt (geboren [DEIN GEBURTSJAHR]).",
+      "answer": "Burak ist [DEIN ALTER] Jahre alt (geboren [DEIN GEBURTSJAHR]).",
       "previewType": "skill_pills",
       "pills": [
         "Ennepetal / NRW",
