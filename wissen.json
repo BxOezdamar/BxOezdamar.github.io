@@ -508,10 +508,6 @@
         "erreichen",
         "telefon",
         "nummer",
-        "adresse",
-        "ort",
-        "wohnort",
-        "ennepetal",
         "nrw",
         "github",
         "bewerbung",
@@ -615,6 +611,90 @@
         {
           "label": "Karriere-Kompass",
           "view": "kompass"
+        }
+      ]
+    },
+    {
+      "id": "personal_age",
+      "title": "Alter",
+      "category": "Profil",
+      "keywords": [
+        "wie alt",
+        "alter",
+        "alt",
+        "wie alt ist burak",
+        "geburtsdatum",
+        "geburtstag",
+        "geboren",
+        "jahrgang"
+      ],
+      "answer": "Burak ist 33 Jahre alt.",
+      "previewType": "skill_pills",
+      "pills": [
+        "33 Jahre"
+      ],
+      "targetView": "werdegang",
+      "actions": [
+        {
+          "label": "Werdegang ansehen",
+          "view": "werdegang"
+        }
+      ]
+    },
+    {
+      "id": "personal_address",
+      "title": "Wohnort & Anschrift",
+      "category": "Kontakt",
+      "keywords": [
+        "wo wohnt",
+        "wo wohnt burak",
+        "wohnort",
+        "adresse",
+        "anschrift",
+        "straße",
+        "strasse",
+        "vereinsstraße",
+        "vereinsstrasse",
+        "ennepetal",
+        "ort"
+      ],
+      "answer": "Burak wohnt in der Vereinsstraße 5 in Ennepetal.",
+      "previewType": "contact_card",
+      "targetView": "kontakt",
+      "actions": [
+        {
+          "label": "Kontakt öffnen",
+          "view": "kontakt"
+        }
+      ]
+    },
+    {
+      "id": "personal_family",
+      "title": "Familienstand",
+      "category": "Profil",
+      "keywords": [
+        "verheiratet",
+        "ist burak verheiratet",
+        "familienstand",
+        "familie",
+        "kinder",
+        "kind",
+        "hat er kinder",
+        "hat burak kinder",
+        "söhne",
+        "sohn"
+      ],
+      "answer": "Burak ist verheiratet und hat 3 Kinder.",
+      "previewType": "skill_pills",
+      "pills": [
+        "Verheiratet",
+        "3 Kinder"
+      ],
+      "targetView": "werdegang",
+      "actions": [
+        {
+          "label": "Werdegang ansehen",
+          "view": "werdegang"
         }
       ]
     }

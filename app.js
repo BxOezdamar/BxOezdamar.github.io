@@ -27,28 +27,15 @@
     street: "Vereinsstraße 5",
     city: "58256 Ennepetal",
     birthDate: "1993-06-25",
-    birthDateFormatted: "25.06.1993",
-    maritalStatus: "verheiratet",
-    childrenBirthDates: ["2015-07-07", "2019-03-09", "2022-05-11"]
+    maritalStatus: "verheiratet"
   };
 
   function getPersonalAge() {
     return calcAge(PERSONAL_DATA.birthDate);
   }
 
-  function getChildrenAges() {
-    return PERSONAL_DATA.childrenBirthDates.map(calcAge);
-  }
-
-  function buildPersonalAnswer() {
-    const age = getPersonalAge();
-    const kids = getChildrenAges();
-    return (
-      `Burak Özdamar ist ${age} Jahre alt (geboren am ${PERSONAL_DATA.birthDateFormatted}) ` +
-      `und wohnt in der ${PERSONAL_DATA.street}, ${PERSONAL_DATA.city}. ` +
-      `Sein Familienstand ist ${PERSONAL_DATA.maritalStatus} mit 3 Söhnen ` +
-      `(${kids[0]}, ${kids[1]} und ${kids[2]} Jahre alt).`
-    );
+  function buildAgeAnswer() {
+    return `Burak ist ${getPersonalAge()} Jahre alt.`;
   }
 
 
@@ -673,50 +660,83 @@
       ]
     },
     {
-      "id": "personal_data",
-      "title": "Alter, Anschrift & Familienstand",
+      "id": "personal_age",
+      "title": "Alter",
       "category": "Profil",
       "keywords": [
         "wie alt",
         "alter",
         "alt",
+        "wie alt ist burak",
         "geburtsdatum",
         "geburtstag",
         "geboren",
-        "jahrgang",
-        "kinder",
-        "kind",
-        "söhne",
-        "sohne",
-        "sohn",
-        "familie",
-        "verheiratet",
-        "familienstand",
+        "jahrgang"
+      ],
+      "answer": buildAgeAnswer(),
+      "previewType": "skill_pills",
+      "pills": [
+        `${getPersonalAge()} Jahre`
+      ],
+      "targetView": "werdegang",
+      "actions": [
+        {
+          "label": "Werdegang ansehen",
+          "view": "werdegang"
+        }
+      ]
+    },
+    {
+      "id": "personal_address",
+      "title": "Wohnort & Anschrift",
+      "category": "Kontakt",
+      "keywords": [
+        "wo wohnt",
+        "wo wohnt burak",
+        "wohnort",
         "adresse",
         "anschrift",
-        "wohnort",
         "straße",
         "strasse",
         "vereinsstraße",
         "vereinsstrasse",
-        "persönlich",
-        "persönliche daten",
-        "privat"
+        "ennepetal",
+        "ort"
       ],
-      "answer": buildPersonalAnswer(),
-      "previewType": "skill_pills",
-      "pills": [
-        `${getPersonalAge()} Jahre`,
-        "Verheiratet",
-        "3 Söhne",
-        "Ennepetal"
-      ],
+      "answer": "Burak wohnt in der Vereinsstraße 5 in Ennepetal.",
+      "previewType": "contact_card",
       "targetView": "kontakt",
       "actions": [
         {
           "label": "Kontakt öffnen",
           "view": "kontakt"
-        },
+        }
+      ]
+    },
+    {
+      "id": "personal_family",
+      "title": "Familienstand",
+      "category": "Profil",
+      "keywords": [
+        "verheiratet",
+        "ist burak verheiratet",
+        "familienstand",
+        "familie",
+        "kinder",
+        "kind",
+        "hat er kinder",
+        "hat burak kinder",
+        "söhne",
+        "sohn"
+      ],
+      "answer": "Burak ist verheiratet und hat 3 Kinder.",
+      "previewType": "skill_pills",
+      "pills": [
+        "Verheiratet",
+        "3 Kinder"
+      ],
+      "targetView": "werdegang",
+      "actions": [
         {
           "label": "Werdegang ansehen",
           "view": "werdegang"
@@ -1144,13 +1164,16 @@
         if (!response.ok) throw new Error("HTTP " + response.status);
         knowledgeBase = await response.json();
 
-        // Dynamische Berechnung (Alter, Anschrift & Familienstand) immer aktuell aus app.js einbinden
-        const dynamicPersonal = FALLBACK_KNOWLEDGE.entries.find((e) => e.id === "personal_data");
-        if (dynamicPersonal && Array.isArray(knowledgeBase.entries)) {
+        // Dynamisches Alter sowie getrennte Einträge (Alter, Anschrift, Familienstand) immer aktuell einbinden
+        const dynamicIds = ["personal_age", "personal_address", "personal_family"];
+        if (Array.isArray(knowledgeBase.entries)) {
           knowledgeBase.entries = knowledgeBase.entries.filter(
-            (e) => e.id !== "personal_data" && e.id !== "age_personal"
+            (e) => !dynamicIds.includes(e.id) && e.id !== "personal_data" && e.id !== "age_personal"
           );
-          knowledgeBase.entries.push(dynamicPersonal);
+          dynamicIds.forEach((id) => {
+            const found = FALLBACK_KNOWLEDGE.entries.find((e) => e.id === id);
+            if (found) knowledgeBase.entries.push(found);
+          });
         }
 
         if (noteEl) {
