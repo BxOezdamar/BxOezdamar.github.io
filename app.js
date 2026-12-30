@@ -9,6 +9,52 @@
 (function () {
   "use strict";
 
+  // Dynamische Altersberechnung nach aktuellem Datum
+  function calcAge(isoDate) {
+    const today = new Date();
+    const parts = isoDate.split("-").map(Number);
+    const birthYear = parts[0], birthMonth = parts[1], birthDay = parts[2];
+    let age = today.getFullYear() - birthYear;
+    const beforeBirthday =
+      today.getMonth() + 1 < birthMonth ||
+      (today.getMonth() + 1 === birthMonth && today.getDate() < birthDay);
+    if (beforeBirthday) age--;
+    return age;
+  }
+
+  const PERSONAL_DATA = {
+    name: "Burak Özdamar",
+    street: "Vereinsstraße 5",
+    city: "58256 Ennepetal",
+    birthDate: "1993-06-25",
+    birthDateFormatted: "25.06.1993",
+    height: "1,78 m",
+    weight: "85 kg",
+    maritalStatus: "verheiratet",
+    childrenBirthDates: ["2015-07-07", "2019-03-09", "2022-05-11"]
+  };
+
+  function getPersonalAge() {
+    return calcAge(PERSONAL_DATA.birthDate);
+  }
+
+  function getChildrenAges() {
+    return PERSONAL_DATA.childrenBirthDates.map(calcAge);
+  }
+
+  function buildPersonalAnswer() {
+    const age = getPersonalAge();
+    const kids = getChildrenAges();
+    return (
+      `${PERSONAL_DATA.name}, ${age} Jahre alt (geboren am ${PERSONAL_DATA.birthDateFormatted}), ` +
+      `wohnhaft in der ${PERSONAL_DATA.street}, ${PERSONAL_DATA.city}. ` +
+      `Körpergröße: ${PERSONAL_DATA.height}, Gewicht: ${PERSONAL_DATA.weight}. ` +
+      `Familienstand: ${PERSONAL_DATA.maritalStatus} mit 3 Söhnen ` +
+      `(${kids[0]}, ${kids[1]} und ${kids[2]} Jahre alt).`
+    );
+  }
+
+
   const FALLBACK_KNOWLEDGE = {
   "meta": {
     "owner": "Burak Özdamar",
@@ -626,6 +672,66 @@
         {
           "label": "Karriere-Kompass",
           "view": "kompass"
+        }
+      ]
+    },
+    {
+      "id": "personal_data",
+      "title": "Persönliche Daten",
+      "category": "Profil",
+      "keywords": [
+        "wie alt",
+        "alter",
+        "alt",
+        "geburtsdatum",
+        "geburtstag",
+        "geboren",
+        "jahrgang",
+        "groß",
+        "gross",
+        "größe",
+        "groesse",
+        "körpergröße",
+        "gewicht",
+        "schwer",
+        "wiegt",
+        "kg",
+        "kinder",
+        "kind",
+        "söhne",
+        "sohne",
+        "sohn",
+        "familie",
+        "verheiratet",
+        "familienstand",
+        "adresse",
+        "anschrift",
+        "straße",
+        "strasse",
+        "vereinsstraße",
+        "vereinsstrasse",
+        "persönlich",
+        "persönliche daten",
+        "privat"
+      ],
+      "answer": buildPersonalAnswer(),
+      "previewType": "skill_pills",
+      "pills": [
+        `${getPersonalAge()} Jahre`,
+        "1,78 m / 85 kg",
+        "Verheiratet",
+        "3 Söhne",
+        "Ennepetal"
+      ],
+      "targetView": "kontakt",
+      "actions": [
+        {
+          "label": "Kontakt öffnen",
+          "view": "kontakt"
+        },
+        {
+          "label": "Werdegang ansehen",
+          "view": "werdegang"
         }
       ]
     }
