@@ -617,36 +617,6 @@
           "view": "kompass"
         }
       ]
-    },
-    {
-      "id": "age_personal",
-      "title": "Alter & Geburtsjahr",
-      "category": "Profil",
-      "keywords": [
-        "alt",
-        "alter",
-        "wie alt",
-        "wie alt ist burak",
-        "geburtsdatum",
-        "geburtsjahr",
-        "geboren",
-        "baujahr",
-        "jahrgang"
-      ],
-      "answer": "Burak ist [DEIN ALTER] Jahre alt (geboren [DEIN GEBURTSJAHR]).",
-      "previewType": "skill_pills",
-      "pills": [
-        "Ennepetal / NRW",
-        "Verheiratet",
-        "3 Kinder"
-      ],
-      "targetView": "werdegang",
-      "actions": [
-        {
-          "label": "Werdegang ansehen",
-          "view": "werdegang"
-        }
-      ]
     }
   ]
 }

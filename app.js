@@ -28,8 +28,6 @@
     city: "58256 Ennepetal",
     birthDate: "1993-06-25",
     birthDateFormatted: "25.06.1993",
-    height: "1,78 m",
-    weight: "85 kg",
     maritalStatus: "verheiratet",
     childrenBirthDates: ["2015-07-07", "2019-03-09", "2022-05-11"]
   };
@@ -46,10 +44,9 @@
     const age = getPersonalAge();
     const kids = getChildrenAges();
     return (
-      `${PERSONAL_DATA.name}, ${age} Jahre alt (geboren am ${PERSONAL_DATA.birthDateFormatted}), ` +
-      `wohnhaft in der ${PERSONAL_DATA.street}, ${PERSONAL_DATA.city}. ` +
-      `Körpergröße: ${PERSONAL_DATA.height}, Gewicht: ${PERSONAL_DATA.weight}. ` +
-      `Familienstand: ${PERSONAL_DATA.maritalStatus} mit 3 Söhnen ` +
+      `Burak Özdamar ist ${age} Jahre alt (geboren am ${PERSONAL_DATA.birthDateFormatted}) ` +
+      `und wohnt in der ${PERSONAL_DATA.street}, ${PERSONAL_DATA.city}. ` +
+      `Sein Familienstand ist ${PERSONAL_DATA.maritalStatus} mit 3 Söhnen ` +
       `(${kids[0]}, ${kids[1]} und ${kids[2]} Jahre alt).`
     );
   }
@@ -677,7 +674,7 @@
     },
     {
       "id": "personal_data",
-      "title": "Persönliche Daten",
+      "title": "Alter, Anschrift & Familienstand",
       "category": "Profil",
       "keywords": [
         "wie alt",
@@ -687,15 +684,6 @@
         "geburtstag",
         "geboren",
         "jahrgang",
-        "groß",
-        "gross",
-        "größe",
-        "groesse",
-        "körpergröße",
-        "gewicht",
-        "schwer",
-        "wiegt",
-        "kg",
         "kinder",
         "kind",
         "söhne",
@@ -706,6 +694,7 @@
         "familienstand",
         "adresse",
         "anschrift",
+        "wohnort",
         "straße",
         "strasse",
         "vereinsstraße",
@@ -718,7 +707,6 @@
       "previewType": "skill_pills",
       "pills": [
         `${getPersonalAge()} Jahre`,
-        "1,78 m / 85 kg",
         "Verheiratet",
         "3 Söhne",
         "Ennepetal"
@@ -1155,6 +1143,16 @@
         const response = await fetch("./wissen.json", { cache: "no-store" });
         if (!response.ok) throw new Error("HTTP " + response.status);
         knowledgeBase = await response.json();
+
+        // Dynamische Berechnung (Alter, Anschrift & Familienstand) immer aktuell aus app.js einbinden
+        const dynamicPersonal = FALLBACK_KNOWLEDGE.entries.find((e) => e.id === "personal_data");
+        if (dynamicPersonal && Array.isArray(knowledgeBase.entries)) {
+          knowledgeBase.entries = knowledgeBase.entries.filter(
+            (e) => e.id !== "personal_data" && e.id !== "age_personal"
+          );
+          knowledgeBase.entries.push(dynamicPersonal);
+        }
+
         if (noteEl) {
           noteEl.querySelector("span").textContent = "Quelle: wissen.json (live geladen) · keine API-Keys, keine Cookies, keine Tracker";
         }
